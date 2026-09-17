@@ -1,0 +1,59 @@
+:root {
+    /* Digital Transformation palette harmonized with portfolio global tokens */
+    --color-primary: #1E52B0;
+    --color-primary-light: #2F71E3;
+    --color-bg: #F8FAFC;
+    --color-surface: #FFFFFF;
+    --color-text: #0F172A;
+    --color-text-secondary: #475569;
+    --color-text-muted: #64748B;
+    --color-border: #E2E8F0;
+    --color-border-light: #CBD5E1;
+    --color-header-bg: #0F172A;
+    --color-header-text: #FFFFFF;
+    --color-header-muted: #94A3B8;
+    --color-accent-bg: #EBF2FE;
+    --color-accent-text: #1E52B0;
+    --color-overlay: rgba(15, 23, 42, 0.6);
+
+    --color-slate-50: #F8FAFC;
+    --color-slate-100: #F1F5F9;
+    --color-slate-200: #E2E8F0;
+    --color-slate-300: #CBD5E1;
+    --color-slate-400: #94A3B8;
+    --color-slate-500: #64748B;
+    --color-slate-600: #475569;
+    --color-slate-700: #334155;
+    --color-slate-800: #1E293B;
+    --color-slate-900: #0F172A;
+
+    --color-gray-50: #F8FAFC;
+    --color-gray-100: #F1F5F9;
+    --color-gray-200: #E2E8F0;
+    --color-gray-300: #CBD5E1;
+    --color-gray-400: #94A3B8;
+    --color-gray-500: #64748B;
+    --color-gray-600: #475569;
+    --color-gray-700: #334155;
+    --color-gray-800: #1E293B;
+    --color-gray-900: #0F172A;
+
+    --color-blue-50: #EBF2FE;
+    --color-blue-100: #EBF2FE;
+    --color-blue-500: #0EA5E9;
+    --color-blue-600: #2F71E3;
+    --color-blue-700: #1E52B0;
+
+    --color-indigo-50: #EBF2FE;
+    --color-indigo-100: #EBF2FE;
+    --color-indigo-400: #0EA5E9;
+    --color-indigo-600: #2F71E3;
+    --color-indigo-900: #1E52B0;
+
+    --color-emerald-500: #10B981;
+    --color-emerald-600: #059669;
+
+    --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    --font-mono: 'Cascadia Code', 'Cascadia Mono', 'SF Mono', Monaco, monospace;
+    --font-serif: Georgia, 'Times New Roman', serif;
+}

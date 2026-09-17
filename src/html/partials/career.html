@@ -1,0 +1,38 @@
+    <!-- Career Section — K1 Executive Master-Detail Dossier -->
+    <section class="section container" id="career">
+        <div class="career-workspace-shell g-glow-outline reveal">
+            <div class="wb-header g-hero-canvas g-glow-outline--dark reveal" data-reveal-delay="50">
+                <div class="wb-header-copy">
+                    <div class="wb-kicker-row">
+                        <i class="g-icon ph-duotone ph-briefcase" aria-hidden="true"></i>
+                        <span class="wb-kicker" data-i18n="career.filename">Professional Milestones</span>
+                    </div>
+                    <h2 class="section-title wb-title" data-i18n="career.title">Career</h2>
+                </div>
+                <div class="wb-header-actions">
+                    <div class="wb-mode-tabs" role="tablist" aria-label="Career views">
+                        <button class="wb-mode-btn active" data-career-tab="experience"
+                            data-i18n="career.tab_experience" type="button" role="tab" aria-selected="true">Experience</button>
+                        <button class="wb-mode-btn" data-career-tab="credentials"
+                            data-i18n="career.tab_credentials" type="button" role="tab" aria-selected="false">Education &amp; Certs</button>
+                    </div>
+                    <span class="wb-status-badge" data-i18n="career.span">2018 – Present</span>
+                </div>
+            </div>
+            <div class="career-panels reveal" data-reveal-delay="110">
+<!-- @include partials/career-experience.html -->
+                <!-- Unified Education & Certifications Tab (E2) -->
+                <div class="career-panel" data-career-panel="credentials" hidden>
+                    <div class="credentials-hub reveal-stagger">
+<!-- @include partials/career-education.html -->
+<!-- @include partials/career-certifications.html -->
+                    </div>
+                </div>
+            </div>
+            <div class="career-status-bar reveal" id="career-status-bar" data-reveal-delay="150">
+                <i class="g-icon ph ph-stack status-icon" aria-hidden="true"></i>
+                <span class="status-path" data-i18n="career.status_exp">Career · Experience</span>
+                <span class="status-count" data-i18n="career.count_exp">5 roles</span>
+            </div>
+        </div>
+    </section>

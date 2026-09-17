@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 Runner: HTTP Error Escape v2.0</title>
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="../styles/pages/404-runner-game.css">
+    <link rel="stylesheet" href="../styles/pages/game-shell.css">
+    <link rel="stylesheet" href="../styles/pages/game-controls.css">
+</head>
+
+<body class="game-body">
+
+    <div class="breadcrumb">
+        <a href="../index.html">~/portfolio</a>
+        <span class="sep">/</span>
+        <span class="current">404_runner.sh</span>
+    </div>
+
+    <div class="ide-container">
+        <div class="ide-header">
+            <div class="window-controls">
+                <div class="dot dot-red"></div>
+                <div class="dot dot-yellow"></div>
+                <div class="dot dot-green"></div>
+            </div>
+            <div class="file-tab">
+                <span>SHELL</span> 404_runner.sh
+            </div>
+            <div style="width: 40px;"></div>
+        </div>
+
+        <div class="ide-dashboard hud-bar">
+            <div class="hud-stats">
+                <span class="hud-stat">LINES <b class="hud-val number" id="score">0</b></span>
+                <span class="hud-stat">PATCH <b class="hud-val success-text" id="warnings">0</b><span class="hud-streak" id="streakBadge" hidden>x1</span></span>
+                <span class="hud-stat">HI <b class="hud-val variable" id="hiScore">0</b></span>
+            </div>
+            <div class="hud-actions">
+                <button type="button" class="hud-btn" id="sfxBtn" aria-label="Toggle sound effects">SFX</button>
+                <button type="button" class="hud-btn" id="pauseBtn" aria-label="Pause or resume game">II</button>
+            </div>
+        </div>
+
+        <div class="canvas-wrapper" id="gameFrame" style="cursor: pointer;">
+            <canvas id="gameCanvas" width="380" height="200"></canvas>
+            <div class="scanlines"></div>
+
+            <div class="overlay-screen" id="menuOverlay">
+                <div class="overlay-title success-text">404_RUNNER v2.0</div>
+                <div class="instructions menu-legend">
+                    <span><strong class="keyword">A / ▲</strong> 2x JUMP · <strong class="variable">B / ▼</strong> DUCK</span><br>
+                    <span>Collect <strong class="success-text">200 OK</strong> packets &amp; <strong class="accent-text">TLS</strong> shields.</span><br>
+                    <span>Survive LOCALHOST → STAGING → PROD → DDOS.</span>
+                </div>
+                <p class="blink start-cue">PRESS START OR TAP TO DEPLOY</p>
+            </div>
+
+            <div class="overlay-screen" id="pauseOverlay" style="display: none;">
+                <div class="overlay-title accent-text">// PIPELINE PAUSED</div>
+                <p class="instructions">Press <strong>P</strong>, <strong>II</strong>, or Tap to Resume</p>
+            </div>
+
+            <div class="overlay-screen" id="gameOverOverlay" style="display: none;">
+                <div class="crash-card">
+                    <div class="crash-top">
+                        <span class="rank-badge" id="crashRank">RANK C · JUNIOR</span>
+                        <span class="new-hi-badge" id="newHiBadge" hidden>NEW HI!</span>
+                    </div>
+                    <div class="crash-reason" id="crashReason">HTTP 404 NOT_FOUND</div>
+                    <div class="crash-metrics-grid">
+                        <div class="crash-metric"><span>LINES</span><b id="finalLines">0</b></div>
+                        <div class="crash-metric"><span>PATCHED</span><b id="finalPatched">0</b></div>
+                        <div class="crash-metric"><span>STREAK</span><b id="finalStreak">x0</b></div>
+                    </div>
+                    <p class="blink crash-retry">PRESS START OR R TO RETRY</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="mobile-controls-panel">
+            <div class="console-layout">
+                <!-- Left Hand D-Pad cross -->
+                <div class="dpad-cross">
+                    <div class="dpad-empty"></div>
+                    <button class="dpad-btn btn-up" data-action="jump" aria-label="Jump or double-jump">▲</button>
+                    <div class="dpad-empty"></div>
+
+                    <button class="dpad-btn btn-left" data-action="duck" aria-label="Duck or fast-fall">◀</button>
+                    <div class="dpad-empty"></div>
+                    <button class="dpad-btn btn-right" data-action="jump" aria-label="Jump or double-jump">▶</button>
+
+                    <div class="dpad-empty"></div>
+                    <button class="dpad-btn btn-down" data-action="duck" aria-label="Duck or fast-fall">▼</button>
+                    <div class="dpad-empty"></div>
+                </div>
+
+                <!-- Right Hand Action Buttons (A & B slanted style) -->
+                <div class="action-buttons">
+                    <div class="action-group">
+                        <button class="action-btn action-b" data-action="duck">B</button>
+                        <span class="action-label">DUCK</span>
+                    </div>
+                    <div class="action-group">
+                        <button class="action-btn action-a" data-action="jump">A</button>
+                        <span class="action-label">JUMP×2</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="ide-footer">
+            <div id="statusText">STAGE: LOCALHOST</div>
+            <div id="statusRight">TLS: OFF</div>
+        </div>
+    </div>
+
+    <script src="../src/404-runner/config.js"></script>
+    <script src="../src/404-runner/audio.js"></script>
+    <script src="../src/404-runner/engine.js"></script>
+    <script src="../src/404-runner/renderer.js"></script>
+    <script src="../src/404-runner-game.js"></script>
+    <script src="../src/game-shell.js"></script>
+</body>
+
+</html>

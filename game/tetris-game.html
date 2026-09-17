@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tetris Compiler: Neon Stack v3.0</title>
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="../styles/pages/tetris-game.css">
+    <link rel="stylesheet" href="../styles/pages/game-shell.css">
+    <link rel="stylesheet" href="../styles/pages/game-controls.css">
+</head>
+
+<body class="game-body">
+
+    <div class="breadcrumb">
+        <a href="../index.html">~/portfolio</a>
+        <span class="sep">/</span>
+        <span class="current">Tetris.js</span>
+    </div>
+
+    <div class="ide-container">
+        <div class="ide-header">
+            <div class="window-controls">
+                <div class="dot dot-red"></div>
+                <div class="dot dot-yellow"></div>
+                <div class="dot dot-green"></div>
+            </div>
+            <div class="file-tab">
+                <span>JS</span> Tetris.js
+            </div>
+            <div style="width: 40px;"></div>
+        </div>
+
+        <div class="ide-dashboard hud-bar">
+            <div class="hud-stats">
+                <span class="hud-stat">SCR <b class="hud-val number" id="score">0</b></span>
+                <span class="hud-stat">LNS <b class="hud-val success-text" id="lines">0</b></span>
+                <span class="hud-stat">SRG <span class="hud-surge" id="surgeBadge">0%</span></span>
+                <span class="hud-stat">HI <b class="hud-val variable" id="hiScore">0</b></span>
+            </div>
+            <div class="hud-actions">
+                <button type="button" class="hud-btn" id="sfxBtn" aria-label="Mute sound effects">SFX</button>
+                <button type="button" class="hud-btn" id="pauseBtn" aria-label="Pause game">II</button>
+            </div>
+        </div>
+
+        <div class="canvas-wrapper" id="gameFrame" style="cursor: pointer;">
+            <canvas id="gameCanvas" width="360" height="480"></canvas>
+            <div class="scanlines"></div>
+
+            <div class="overlay-screen" id="menuOverlay">
+                <div class="overlay-title success-text">TETRIS_COMPILER v3.0</div>
+                <div class="instructions menu-legend">
+                    <span><strong class="keyword">◀ ▶ / A D</strong> MOVE &nbsp;·&nbsp; <strong class="accent-text">▲ / W / Z</strong> ROTATE</span><br>
+                    <span><strong class="variable">SPACE / A</strong> HARD DROP &nbsp;·&nbsp; <strong class="success-text">C / SHIFT / B</strong> HOLD</span><br>
+                    <span>Build <strong class="accent-text">B2B &amp; T-Spins</strong> to unleash <strong class="variable">Overclock 2× Surge</strong>.</span>
+                </div>
+                <p class="blink start-cue">PRESS START OR TAP TO PLAY</p>
+            </div>
+
+            <div class="overlay-screen" id="pauseOverlay" style="display: none;">
+                <div class="overlay-title accent-text">// COMPILER PAUSED</div>
+                <p class="instructions">Press <strong>P</strong>, <strong>II</strong>, or Tap to Resume</p>
+            </div>
+
+            <div class="overlay-screen" id="gameOverOverlay" style="display: none;">
+                <div class="crash-card">
+                    <div class="crash-top">
+                        <span class="rank-badge" id="crashRank">RANK C · JUNIOR</span>
+                        <span class="new-hi-badge" id="newHiBadge" hidden>NEW HI!</span>
+                    </div>
+                    <div class="crash-reason" id="crashReason">STACK_OVERFLOW // GRID_MEMORY_EXCEEDED</div>
+                    <div class="crash-metrics-grid">
+                        <div class="crash-metric"><span>SCORE</span><b id="finalScore">0</b></div>
+                        <div class="crash-metric"><span>LINES</span><b id="finalLines">0</b></div>
+                        <div class="crash-metric"><span>MAX COMBO</span><b id="finalCombo">x0</b></div>
+                    </div>
+                    <p class="blink crash-retry">PRESS START OR R TO RETRY</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="mobile-controls-panel">
+            <div class="console-layout">
+                <div class="dpad-cross">
+                    <div class="dpad-empty"></div>
+                    <button class="dpad-btn btn-up" data-action="rotate" aria-label="Rotate clockwise">▲</button>
+                    <div class="dpad-empty"></div>
+
+                    <button class="dpad-btn btn-left" data-action="left" aria-label="Move left">◀</button>
+                    <div class="dpad-empty"></div>
+                    <button class="dpad-btn btn-right" data-action="right" aria-label="Move right">▶</button>
+
+                    <div class="dpad-empty"></div>
+                    <button class="dpad-btn btn-down" data-action="down" aria-label="Soft drop">▼</button>
+                    <div class="dpad-empty"></div>
+                </div>
+
+                <div class="action-buttons">
+                    <div class="action-group">
+                        <button class="action-btn action-b" data-action="hold" aria-label="Hold piece">B</button>
+                        <span class="action-label">HOLD</span>
+                    </div>
+                    <div class="action-group">
+                        <button class="action-btn action-a" data-action="hard" aria-label="Hard drop">A</button>
+                        <span class="action-label">DROP</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="ide-footer">
+            <div id="statusText">STAGE: SYNTH NIGHT</div>
+            <div id="statusRight">LVL 1 · SRG 0%</div>
+        </div>
+    </div>
+
+    <script src="../src/tetris/config.js"></script>
+    <script src="../src/tetris/audio.js"></script>
+    <script src="../src/tetris/engine.js"></script>
+    <script src="../src/tetris/renderer.js"></script>
+    <script src="../src/tetris-game.js"></script>
+    <script src="../src/game-shell.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,30 @@
+    <section class="section container" id="projects">
+        <div class="projects-workspace-shell g-glow-outline reveal">
+            <div class="wb-header g-hero-canvas g-glow-outline--dark reveal" data-reveal-delay="50">
+                <div class="wb-header-copy">
+                    <div class="wb-kicker-row">
+                        <i class="g-icon ph-duotone ph-folder-open wb-kicker-icon" aria-hidden="true"></i>
+                        <span class="wb-kicker" data-i18n="projects.filename">Featured Systems &amp; Projects</span>
+                    </div>
+                    <h2 class="section-title wb-title" data-i18n="projects.combined_title">Projects &amp; Technical Expertise</h2>
+                </div>
+                <div class="wb-header-actions">
+                    <div class="wb-mode-tabs" role="tablist" aria-label="Projects and Technical Expertise views">
+                        <button class="wb-mode-btn active" data-project-tab="projects" role="tab" aria-selected="true"
+                            data-i18n="projects.tab_systems" type="button">Systems</button>
+                        <button class="wb-mode-btn" data-project-tab="matrix" role="tab" aria-selected="false"
+                            data-i18n="projects.tab_matrix" type="button">27 Skills</button>
+                        <button class="wb-mode-btn" data-project-tab="pipeline" role="tab" aria-selected="false"
+                            data-i18n="projects.tab_pipeline" type="button">AI Pipeline</button>
+                    </div>
+                    <span class="pipeline-status wb-status-badge" id="pipeline-status-label"
+                        data-i18n="pipeline.status_idle">IDLE</span>
+                </div>
+            </div>
+            <div class="project-panels reveal" data-reveal-delay="110">
+<!-- @include partials/projects-console.html -->
+<!-- @include partials/projects-skills-matrix.html -->
+<!-- @include partials/projects-pipeline.html -->
+            </div>
+        </div>
+    </section>

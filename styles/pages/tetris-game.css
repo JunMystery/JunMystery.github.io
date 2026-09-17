@@ -1,0 +1,197 @@
+/* ─── Tetris Compiler v3.0: Arcade Telemetry HUD, Surge Badge & Crash Card ─── */
+:root {
+    --syntax-keyword: #ff7b72;
+    --syntax-var: #ffa657;
+    --syntax-string: #a5d6ff;
+    --syntax-comment: #8b949e;
+    --syntax-number: #d2a8ff;
+    --syntax-success: #7ee787;
+    --text-accent: #58a6ff;
+    --font-stack: 'Cascadia Code', 'Consolas', 'Courier New', monospace;
+}
+
+* { box-sizing: border-box; touch-action: manipulation; }
+
+/* ─── Syntax coloring ─── */
+.keyword      { color: var(--syntax-keyword); }
+.variable     { color: var(--syntax-var); }
+.number       { color: var(--syntax-number); }
+.comment      { color: var(--syntax-comment); }
+.success-text { color: var(--syntax-success); }
+.error-text   { color: var(--syntax-keyword); }
+.accent-text  { color: var(--text-accent); }
+
+/* ─── Unified Arcade Telemetry HUD ─── */
+.hud-bar {
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    font-family: var(--font-stack);
+}
+.hud-stats {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 10.5px;
+    color: #8b949e;
+}
+.hud-stat {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    white-space: nowrap;
+}
+.hud-val { font-weight: 700; }
+.hud-surge {
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-size: 9.5px;
+    font-weight: 700;
+    color: #c084fc;
+    background-color: rgba(192, 132, 252, 0.14);
+    border: 1px solid rgba(192, 132, 252, 0.4);
+    transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+.hud-surge.is-active {
+    color: #090c10;
+    background-color: #e879f9;
+    border-color: #f5d0fe;
+    box-shadow: 0 0 8px rgba(232, 121, 249, 0.85);
+}
+
+.hud-actions {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+}
+.hud-btn {
+    background: #161b22;
+    color: #c9d1d9;
+    border: 1px solid #3c424d;
+    border-radius: 4px;
+    padding: 2px 6px;
+    font-family: var(--font-stack);
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    line-height: 1.3;
+    transition: border-color 0.12s ease, color 0.12s ease, background-color 0.12s ease;
+}
+.hud-btn:hover { border-color: var(--text-accent); color: #ffffff; }
+.hud-btn.is-muted { opacity: 0.55; text-decoration: line-through; }
+.hud-btn.is-active { background-color: var(--text-accent); color: #090c10; border-color: var(--text-accent); }
+
+.ide-container .ide-footer { padding-right: 28px; }
+
+/* ─── Canvas & Scanlines ─── */
+canvas {
+    aspect-ratio: 3 / 4;
+    max-width: 360px;
+}
+.canvas-wrapper #gameCanvas {
+    image-rendering: auto;
+}
+
+.scanlines {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.22) 50%);
+    background-size: 100% 4px;
+    pointer-events: none;
+    z-index: 5;
+}
+
+/* ─── Overlays ─── */
+#menuOverlay { background-color: rgba(7, 11, 20, 0.74); }
+#pauseOverlay { background-color: rgba(7, 11, 20, 0.82); }
+#gameOverOverlay { background-color: rgba(7, 11, 20, 0.86); }
+
+.menu-legend { margin-top: 8px; font-size: 10.5px; line-height: 1.55; }
+.start-cue {
+    margin-top: 12px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-accent);
+    padding: 4px 10px;
+    border: 1px solid rgba(88, 166, 255, 0.45);
+    border-radius: 4px;
+    background: rgba(88, 166, 255, 0.12);
+}
+
+/* ─── Crash Rank Card ─── */
+.crash-card {
+    width: 100%;
+    max-width: 300px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-family: var(--font-stack);
+    background: rgba(18, 24, 38, 0.95);
+    border: 1px solid #30363d;
+    border-radius: 8px;
+    padding: 12px;
+}
+.crash-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    border-bottom: 1px solid #30363d;
+    padding-bottom: 6px;
+}
+.rank-badge,
+.new-hi-badge {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 4px;
+    border: 1px solid currentColor;
+}
+.new-hi-badge {
+    color: var(--syntax-success);
+    background: rgba(126, 231, 135, 0.14);
+}
+.crash-reason {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--syntax-keyword);
+}
+.crash-metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+}
+.crash-metric {
+    background: #0b101b;
+    border: 1px solid #30363d;
+    border-radius: 5px;
+    padding: 5px 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+}
+.crash-metric span { font-size: 9px; color: #8b949e; }
+.crash-metric b { font-size: 12px; color: #e6edf3; }
+.crash-retry {
+    margin: 2px 0 0;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--syntax-var);
+}
+
+/* ─── Motion (opt-in for reduced motion safety) ─── */
+@media (prefers-reduced-motion: no-preference) {
+    .blink { animation: blinker 1.2s linear infinite; }
+}
+@keyframes blinker { 50% { opacity: 0.2; } }
+
+@media (max-width: 480px) {
+    .ide-container .ide-footer { padding-right: 12px; }
+    .hud-stats { gap: 6px; font-size: 9.5px; }
+    .crash-card { gap: 6px; max-width: 265px; padding: 10px; }
+    .crash-reason { font-size: 9.5px; }
+    .crash-metric b { font-size: 11px; }
+}

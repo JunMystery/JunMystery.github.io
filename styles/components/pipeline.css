@@ -1,0 +1,191 @@
+/* ============================================================
+   components/pipeline.css — Interactive SDLC Pipeline Simulator
+   Harmonized with #F8FAFC / #FFFFFF / #2F71E3 / #0EA5E9
+   ============================================================ */
+
+.pipeline-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-bottom: 0.8rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--g-border, #E2E8F0);
+}
+
+.pipeline-meta-status {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-family: var(--g-font-mono);
+    font-size: 0.74rem;
+    color: var(--g-text-secondary, #475569);
+}
+
+.pipeline-meta-sep { color: var(--g-text-secondary, #475569); }
+.pipeline-commit-hash { color: var(--g-primary-ink, #1E52B0); font-weight: 600; }
+
+.pipeline-pulse-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #10B981;
+    flex-shrink: 0;
+}
+
+.pipeline-meta-status.running .pipeline-pulse-dot {
+    background: var(--g-primary, #2F71E3);
+    animation: pipelinePulse 1.4s ease-in-out infinite;
+}
+
+@keyframes pipelinePulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.45; transform: scale(1.2); }
+}
+
+.pipeline-actions-group { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+
+.pipeline-select {
+    background: var(--g-bg-page, #F8FAFC);
+    border: 1px solid var(--g-border-strong, #CBD5E1);
+    color: var(--g-text-primary, #0F172A);
+    padding: 0.4rem 0.7rem;
+    border-radius: var(--g-radius-sm, 8px);
+    font-size: 0.8rem;
+    font-weight: 500;
+    outline: none;
+    cursor: pointer;
+}
+.pipeline-select:focus { border-color: var(--g-primary, #2F71E3); box-shadow: var(--g-focus-ring); }
+
+.pipeline-buttons { display: flex; gap: 0.4rem; }
+.pipeline-buttons .btn { padding: 0.38rem 0.75rem; font-size: 0.78rem; display: inline-flex; align-items: center; gap: 0.35rem; }
+
+.pipeline-stage-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.6rem;
+    margin-bottom: 0.9rem;
+}
+.pipeline-stage-grid > *,
+.pipeline-monitor-split > * {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.pipeline-stage-card {
+    background: var(--g-bg-page, #F8FAFC);
+    border: 1px solid var(--g-border, #E2E8F0);
+    border-radius: var(--g-radius-sm, 8px);
+    padding: 0.58rem 0.68rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.32rem;
+    opacity: 0.75;
+    transition: border-color 0.2s ease, background-color 0.2s ease, opacity 0.2s ease;
+}
+
+.pipeline-stage-card.completed { opacity: 1; border-color: rgba(16, 185, 129, 0.45); }
+.pipeline-stage-card.active { opacity: 1; border-color: var(--g-primary, #2F71E3); background: var(--g-primary-tint, #EBF2FE); }
+
+.stage-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--g-font-mono);
+    font-size: 0.66rem;
+    font-weight: 700;
+    color: var(--g-text-secondary, #475569);
+}
+.pipeline-stage-card.completed .stage-card-top { color: #047857; }
+.pipeline-stage-card.active .stage-card-top { color: var(--g-primary-ink, #1E52B0); }
+[data-theme="dark"] .pipeline-stage-card.completed .stage-card-top { color: #34D399; }
+
+.stage-duration { font-weight: 500; color: var(--g-text-secondary, #475569); }
+.stage-card-title { font-size: 0.82rem; font-weight: 600; color: var(--g-text-primary, #0F172A); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.stage-card-tags { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+
+.stage-tag {
+    font-family: var(--g-font-mono);
+    font-size: 0.62rem;
+    padding: 0.1rem 0.4rem;
+    border-radius: 4px;
+    background: var(--g-bg-surface, #FFFFFF);
+    border: 1px solid var(--g-border, #E2E8F0);
+    color: var(--g-text-secondary, #475569);
+}
+
+.stage-progress-bar { height: 4px; background: var(--g-border, #E2E8F0); border-radius: 99px; overflow: hidden; margin-top: auto; }
+.stage-progress-fill { height: 100%; width: 0%; background: var(--g-primary, #2F71E3); transition: width 0.3s ease; }
+.pipeline-stage-card.completed .stage-progress-fill { width: 100%; background: #10B981; }
+.pipeline-stage-card.active .stage-progress-fill { width: 70%; background: var(--g-gradient-brand, linear-gradient(135deg, #2F71E3 0%, #0EA5E9 100%)); }
+
+.pipeline-monitor-split { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 0.7rem; }
+.pipeline-terminal { min-width: 0; }
+
+.pipeline-terminal-body {
+    background: var(--g-bg-page, #F8FAFC);
+    border: 1px solid var(--g-border, #E2E8F0);
+    border-radius: var(--g-radius-sm, 8px);
+    padding: 0.7rem;
+    height: 280px;
+    overflow-y: auto;
+    font-family: var(--g-font-mono);
+    font-size: 0.76rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.pipeline-telemetry-panel {
+    background: var(--g-bg-page, #F8FAFC);
+    border: 1px solid var(--g-border, #E2E8F0);
+    border-radius: var(--g-radius-sm, 8px);
+    padding: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    font-size: 0.76rem;
+}
+
+.telemetry-header { display: flex; justify-content: space-between; font-weight: 700; font-size: 0.72rem; color: var(--g-text-secondary, #475569); border-bottom: 1px solid var(--g-border, #E2E8F0); padding-bottom: 0.45rem; letter-spacing: 0.04em; }
+.telemetry-health-badge { color: #047857; font-weight: 700; }
+[data-theme="dark"] .telemetry-health-badge { color: #34D399; }
+
+.pipeline-status.status-idle { color: var(--g-text-secondary, #475569); }
+.pipeline-status.status-running { color: var(--g-primary-ink, #1E52B0); background: var(--g-primary-tint, #EBF2FE); border-color: rgba(47, 113, 227, 0.35); }
+.pipeline-status.status-success { color: #047857; background: rgba(16, 185, 129, 0.12); border-color: rgba(4, 120, 87, 0.3); }
+.pipeline-status.status-warning { color: #B45309; background: rgba(245, 158, 11, 0.12); border-color: rgba(180, 83, 9, 0.3); }
+.pipeline-status.status-error { color: #B91C1C; background: rgba(239, 68, 68, 0.12); border-color: rgba(185, 28, 28, 0.3); }
+[data-theme="dark"] .pipeline-status.status-success { color: #34D399; }
+[data-theme="dark"] .pipeline-status.status-warning { color: #FBBF24; }
+[data-theme="dark"] .pipeline-status.status-error { color: #F87171; }
+
+.telemetry-row { display: flex; flex-direction: column; gap: 0.25rem; }
+.telemetry-label { display: flex; justify-content: space-between; color: var(--g-text-secondary, #475569); }
+.telemetry-val { font-weight: 700; color: var(--g-text-primary, #0F172A); }
+.telemetry-meter { height: 5px; background: var(--g-border, #E2E8F0); border-radius: 99px; overflow: hidden; }
+.telemetry-meter-fill { height: 100%; border-radius: 99px; transition: width 0.25s ease; }
+.meter-primary { background: var(--g-primary, #2F71E3); }
+.meter-success { background: #10B981; }
+.meter-accent { background: var(--g-accent, #0EA5E9); }
+
+.telemetry-artifact { margin-top: auto; padding-top: 0.55rem; border-top: 1px solid var(--g-border, #E2E8F0); }
+.telemetry-artifact-label { font-size: 0.68rem; color: var(--g-text-secondary, #475569); margin-bottom: 0.15rem; }
+.telemetry-artifact-name { font-family: var(--g-font-mono); font-size: 0.75rem; font-weight: 700; color: var(--g-primary-ink, #1E52B0); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+@media (max-width: 900px) {
+    .pipeline-stage-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pipeline-monitor-split { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 600px) {
+    .pipeline-controls { flex-direction: column; align-items: stretch; }
+    .pipeline-actions-group { flex-direction: column; align-items: stretch; }
+    .pipeline-select { width: 100%; }
+    .pipeline-buttons { width: 100%; }
+    .pipeline-buttons .btn { flex: 1; justify-content: center; }
+    .pipeline-stage-grid { grid-template-columns: minmax(0, 1fr); }
+}

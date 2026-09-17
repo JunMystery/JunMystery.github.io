@@ -1,0 +1,226 @@
+/* Shared DMG-01 Classic Collector Game Boy Shell — Controls, Pills & Speaker */
+
+.mobile-controls-panel,
+.controls {
+    background: transparent;
+    padding: 10px 18px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    width: 100%;
+    box-sizing: border-box;
+    flex-grow: 1;
+}
+
+.gb-brand {
+    width: 100%;
+    max-width: 340px;
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    margin: 2px 0 10px;
+    color: #243072;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+.gb-brand-name { font-size: 12px; font-weight: 900; letter-spacing: 0.1em; }
+.gb-brand-sub { font-size: 9px; font-style: italic; font-weight: 700; opacity: 0.78; }
+
+.mobile-controls-panel .console-layout,
+.console-layout {
+    display: flex;
+    justify-content: space-between !important;
+    align-items: center;
+    width: 100%;
+    max-width: 340px;
+    margin: 0 auto;
+    gap: 12px;
+}
+
+/* Recessed Circular Well & Molded Cross D-Pad */
+.dpad-well {
+    width: 118px;
+    height: 118px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.08);
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.22), 0 1px 0 rgba(255, 255, 255, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.dpad-cross {
+    display: grid !important;
+    grid-template-columns: repeat(3, 34px) !important;
+    grid-template-rows: repeat(3, 34px) !important;
+    gap: 0 !important;
+    flex-shrink: 0;
+    filter: drop-shadow(0 4px 0 #0d0e11) drop-shadow(0 6px 5px rgba(0, 0, 0, 0.28));
+}
+
+.btn-up    { grid-column: 2; grid-row: 1; border-radius: 5px 5px 0 0 !important; box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.18) !important; }
+.btn-left  { grid-column: 1; grid-row: 2; border-radius: 5px 0 0 5px !important; box-shadow: inset 1px 1.5px 0 rgba(255, 255, 255, 0.14) !important; }
+.btn-right { grid-column: 3; grid-row: 2; border-radius: 0 5px 5px 0 !important; box-shadow: inset -1px 1.5px 0 rgba(255, 255, 255, 0.12) !important; }
+.btn-down  { grid-column: 2; grid-row: 3; border-radius: 0 0 5px 5px !important; }
+.dpad-empty { pointer-events: none; visibility: hidden; }
+
+.dpad-center {
+    grid-column: 2;
+    grid-row: 2;
+    background: #232529;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+.dpad-center::after {
+    content: '';
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, rgba(0, 0, 0, 0.55), rgba(255, 255, 255, 0.08));
+    box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.75);
+}
+
+.dpad-btn {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    margin: 0;
+    box-sizing: border-box;
+    background-color: #232529 !important;
+    border: none !important;
+    color: #7c8491 !important;
+    font-size: 11px !important;
+    box-shadow: none !important;
+    transition: background-color 0.08s ease, color 0.08s ease, box-shadow 0.08s ease !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+}
+.dpad-btn:active,
+.dpad-btn.active {
+    background-color: #1a1c20 !important;
+    transform: none !important;
+    box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.65) !important;
+    color: #f3f4f6 !important;
+}
+
+/* Recessed Slanted A/B Tray */
+.action-buttons {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 14px !important;
+    padding: 10px 14px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.09);
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.22), 0 1px 0 rgba(255, 255, 255, 0.5);
+    transform: rotate(-22deg);
+    margin-right: 4px;
+}
+
+.action-btn {
+    width: 44px !important;
+    height: 44px !important;
+    border-radius: 50% !important;
+    background: radial-gradient(circle at 32% 28%, #b91c5c, #831141) !important;
+    border: 2px solid #590a2b !important;
+    color: #fce7f3 !important;
+    font-family: inherit !important;
+    font-weight: 900 !important;
+    font-size: 13px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+    user-select: none !important;
+    box-shadow: 0 4px 0 #450721, inset 0 2px 2px rgba(255, 255, 255, 0.3) !important;
+    transform: translateY(0);
+    transition: transform 0.05s ease, box-shadow 0.05s ease !important;
+}
+.action-btn:active {
+    transform: translateY(3px) !important;
+    box-shadow: 0 1px 0 #450721, inset 0 1px 0 rgba(255, 255, 255, 0.15) !important;
+}
+
+.action-group { display: flex; flex-direction: column-reverse; align-items: center; gap: 5px; }
+.action-label {
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: #243072;
+    font-family: inherit;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
+    transform: rotate(22deg);
+}
+
+/* Angled Rubber SELECT / START Pills */
+.gb-sys-pills { display: flex; justify-content: center; gap: 22px; margin-top: 14px; z-index: 2; }
+.gb-sys-unit { display: flex; flex-direction: column; align-items: center; gap: 5px; transform: rotate(-24deg); }
+.gb-sys-pill {
+    width: 42px;
+    height: 11px;
+    border-radius: 999px;
+    border: none;
+    background: #5a5d66;
+    box-shadow: 0 2px 0 #2d2f35, inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    cursor: pointer;
+    transition: transform 0.06s ease;
+}
+.gb-sys-pill:active { transform: translateY(1.5px); }
+.gb-sys-lbl {
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    color: #243072;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+/* Carved Diagonal Speaker Grille */
+.gb-speaker {
+    position: absolute;
+    bottom: 14px;
+    right: 18px;
+    display: flex;
+    gap: 5px;
+    transform: rotate(-28deg);
+    pointer-events: none;
+}
+.gb-slot {
+    width: 4px;
+    height: 28px;
+    border-radius: 999px;
+    background: #474540;
+    box-shadow: inset 1px 1px 3px rgba(0, 0, 0, 0.85), 1px 0 0 rgba(255, 255, 255, 0.35);
+}
+
+/* DMG-01 Navy Status Footer */
+.ide-footer,
+.game-footer {
+    background-color: #243072;
+    color: #eceae2;
+    padding: 5px 14px;
+    font-size: 10px;
+    display: flex;
+    justify-content: space-between;
+    font-weight: 700;
+    flex-shrink: 0;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+@media (max-width: 480px) {
+    .mobile-controls-panel, .controls { padding: 8px 14px 12px; flex-grow: 0; }
+    .gb-brand { margin: 0 0 6px; }
+    .dpad-well { width: 106px; height: 106px; }
+    .dpad-cross { grid-template-columns: repeat(3, 30px) !important; grid-template-rows: repeat(3, 30px) !important; }
+    .gb-sys-pills { margin-top: 8px; }
+    .gb-speaker { bottom: 10px; right: 14px; }
+    .gb-slot { height: 22px; }
+}

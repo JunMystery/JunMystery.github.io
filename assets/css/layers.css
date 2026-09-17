@@ -1,0 +1,16 @@
+/**
+ * Cascade layer order for the global design system.
+ * Imported first so lower-priority layers never override higher-priority ones,
+ * regardless of selector specificity.
+ */
+@layer
+  reset,
+  tokens,
+  typography,
+  icons,
+  primitives,
+  bento,
+  theme,
+  layout,
+  components,
+  utilities;

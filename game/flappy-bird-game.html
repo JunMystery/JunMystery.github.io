@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flappy Compiler: Skyline Run v2.0</title>
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="../styles/pages/flappy-bird-game.css">
+    <link rel="stylesheet" href="../styles/pages/game-shell.css">
+    <link rel="stylesheet" href="../styles/pages/game-controls.css">
+</head>
+
+<body class="game-body">
+
+    <div class="breadcrumb">
+        <a href="../index.html">~/portfolio</a>
+        <span class="sep">/</span>
+        <span class="current">pipeline_flappy.sh</span>
+    </div>
+
+    <div class="ide-container">
+        <div class="ide-header">
+            <div class="window-controls">
+                <div class="dot dot-red"></div>
+                <div class="dot dot-yellow"></div>
+                <div class="dot dot-green"></div>
+            </div>
+            <div class="file-tab">
+                <span>SHELL</span> flappy_compiler.sh
+            </div>
+            <div style="width: 40px;"></div>
+        </div>
+
+        <div class="ide-dashboard hud-bar">
+            <div class="hud-stats">
+                <span class="hud-stat">COMMITS <b class="hud-val number" id="score">0</b></span>
+                <span class="hud-stat">; <b class="hud-val success-text" id="warnings">0</b><span class="hud-streak" id="streakBadge" hidden>x1</span></span>
+                <span class="hud-stat phase-meter" title="Phase-Dash Energy (B)">⚡<span class="phase-pips" id="phasePips" aria-label="Phase-Dash charges"><i class="phase-pip"></i><i class="phase-pip"></i><i class="phase-pip"></i></span></span>
+                <span class="hud-stat">HI <b class="hud-val variable" id="hiScore">0</b></span>
+            </div>
+            <div class="hud-actions">
+                <button type="button" class="hud-btn" id="sfxBtn" aria-label="Mute sound effects">SFX</button>
+                <button type="button" class="hud-btn" id="pauseBtn" aria-label="Pause game">II</button>
+            </div>
+        </div>
+
+        <div class="canvas-wrapper" id="gameFrame" style="cursor: pointer;">
+            <canvas id="gameCanvas" width="380" height="420"></canvas>
+            <div class="scanlines"></div>
+
+            <div class="overlay-screen" id="menuOverlay">
+                <div class="overlay-title success-text">FLAPPY_COMPILER v2.0</div>
+                <div class="instructions menu-legend">
+                    <span><strong class="keyword">A / ▲ / TAP</strong> FLAP &nbsp;·&nbsp; <strong class="accent-text">B / ▶</strong> PHASE-DASH</span><br>
+                    <span>Collect <strong class="variable">;</strong> to fuel 3x <strong class="accent-text">Phase-Dash</strong> &amp; streak bonus.</span><br>
+                    <span>Clear skyscrapers: DUSK → GOLDEN → RAIN → OVERDRIVE.</span>
+                </div>
+                <p class="blink start-cue">PRESS START OR TAP TO FLY</p>
+            </div>
+
+            <div class="overlay-screen" id="pauseOverlay" style="display: none;">
+                <div class="overlay-title accent-text">// PIPELINE PAUSED</div>
+                <p class="instructions">Press <strong>P</strong>, <strong>II</strong>, or Tap to Resume</p>
+            </div>
+
+            <div class="overlay-screen" id="gameOverOverlay" style="display: none;">
+                <div class="crash-card">
+                    <div class="crash-top">
+                        <span class="rank-badge" id="crashRank">RANK C · JUNIOR</span>
+                        <span class="new-hi-badge" id="newHiBadge" hidden>NEW HI!</span>
+                    </div>
+                    <div class="crash-reason" id="crashReason">COLLISION // TOWER_CORNICE_CLIP</div>
+                    <div class="crash-metrics-grid">
+                        <div class="crash-metric"><span>COMMITS</span><b id="finalCommits">0</b></div>
+                        <div class="crash-metric"><span>WARN FIX</span><b id="finalWarnings">0</b></div>
+                        <div class="crash-metric"><span>STREAK</span><b id="finalStreak">x0</b></div>
+                    </div>
+                    <p class="blink crash-retry">PRESS START OR R TO RETRY</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="mobile-controls-panel">
+            <div class="console-layout">
+                <!-- Left Hand D-Pad cross -->
+                <div class="dpad-cross">
+                    <div class="dpad-empty"></div>
+                    <button class="dpad-btn btn-up" data-action="flap" aria-label="Flap">▲</button>
+                    <div class="dpad-empty"></div>
+
+                    <button class="dpad-btn btn-left" data-action="pause" aria-label="Pause or resume">◀</button>
+                    <div class="dpad-empty"></div>
+                    <button class="dpad-btn btn-right" data-action="dash" aria-label="Phase-Dash">▶</button>
+
+                    <div class="dpad-empty"></div>
+                    <button class="dpad-btn btn-down" data-action="flap" aria-label="Flap">▼</button>
+                    <div class="dpad-empty"></div>
+                </div>
+
+                <!-- Right Hand Action Buttons (A & B slanted style) -->
+                <div class="action-buttons">
+                    <div class="action-group">
+                        <button class="action-btn action-b" data-action="dash" aria-label="Phase-Dash">B</button>
+                        <span class="action-label">PHASE</span>
+                    </div>
+                    <div class="action-group">
+                        <button class="action-btn action-a" data-action="flap" aria-label="Flap">A</button>
+                        <span class="action-label">FLAP</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="ide-footer">
+            <div id="statusText">STAGE: DUSK CITY</div>
+            <div id="statusRight">PHASE: 1/3</div>
+        </div>
+    </div>
+
+    <script src="../src/flappy-bird/config.js"></script>
+    <script src="../src/flappy-bird/audio.js"></script>
+    <script src="../src/flappy-bird/engine.js"></script>
+    <script src="../src/flappy-bird/renderer.js"></script>
+    <script src="../src/flappy-bird-game.js"></script>
+    <script src="../src/game-shell.js"></script>
+</body>
+
+</html>

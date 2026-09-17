@@ -1,0 +1,48 @@
+/* Minimal print header harmonized with Digital Transformation tokens */
+.cv-print-bar {
+    text-align: center;
+    padding: 0.875rem 1rem;
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.btn-print {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1.25rem;
+    background: var(--color-blue-600);
+    color: #FFFFFF;
+    border: 1px solid transparent;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease, transform 0.15s ease;
+    text-decoration: none;
+}
+
+.btn-print:hover {
+    background: var(--color-blue-700);
+    transform: translateY(-1px);
+}
+
+.btn-print svg {
+    width: 1rem;
+    height: 1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.no-print {
+    display: none;
+}
+
+@media print {
+    .no-print {
+        display: none !important;
+    }
+}

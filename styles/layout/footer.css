@@ -1,0 +1,66 @@
+/* Executive Footer */
+@layer layout {
+.footer {
+    margin-block-start: 0.25rem;
+    padding-block: 0.85rem;
+    background: var(--g-bg-surface, #FFFFFF);
+    border-top: 1px solid var(--g-border, #E2E8F0);
+    color: var(--g-text-secondary, #475569);
+}
+
+.footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.8rem;
+}
+
+.footer-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 600;
+    font-size: 0.875rem;
+    color: var(--g-text-primary, #0F172A);
+}
+
+.footer-brand img {
+    display: block;
+    border-radius: 5px;
+}
+
+.footer-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    font-family: var(--g-font-mono);
+    font-size: 0.75rem;
+    text-align: right;
+}
+
+.footer-line {
+    min-block-size: 1.2em;
+    color: var(--g-text-secondary, #475569);
+}
+
+.footer .terminal-keyword { color: var(--g-primary-ink, #1E52B0); font-weight: 600; }
+.footer .terminal-variable { color: var(--g-text-primary, #0F172A); font-weight: 600; }
+.footer .terminal-string { color: var(--g-text-secondary, #475569); }
+.footer .terminal-orange { color: #0369A1; font-weight: 600; }
+[data-theme="dark"] .footer .terminal-orange { color: #38BDF8; }
+.footer .trigger-404 {
+    color: var(--g-primary-ink, #1E52B0);
+    cursor: pointer;
+    font-weight: 600;
+}
+
+@media (max-width: 768px) {
+    .footer-inner {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    .footer-lines { text-align: center; }
+}
+}

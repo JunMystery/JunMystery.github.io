@@ -1,0 +1,106 @@
+@layer typography {
+  @font-face {
+    font-family: 'Cascadia Code';
+    font-style: normal;
+    font-weight: 200 700;
+    font-display: swap;
+    src: url('../../fonts/CascadiaCode.woff2') format('woff2');
+  }
+
+  @font-face {
+    font-family: 'Cascadia Code';
+    font-style: italic;
+    font-weight: 200 700;
+    font-display: swap;
+    src: url('../../fonts/CascadiaCode-Italic.woff2') format('woff2');
+  }
+
+  @font-face {
+    font-family: 'Cascadia Mono';
+    font-style: normal;
+    font-weight: 200 700;
+    font-display: swap;
+    src: url('../../fonts/CascadiaMono.woff2') format('woff2');
+  }
+
+  @font-face {
+    font-family: 'Cascadia Mono';
+    font-style: italic;
+    font-weight: 200 700;
+    font-display: swap;
+    src: url('../../fonts/CascadiaMono-Italic.woff2') format('woff2');
+  }
+
+  :root {
+    --g-text-xs: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+    --g-text-sm: clamp(0.875rem, 0.84rem + 0.18vw, 0.9375rem);
+    --g-text-base: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+    --g-text-lg: clamp(1.125rem, 1.05rem + 0.35vw, 1.25rem);
+    --g-text-h4: clamp(1.125rem, 1.04rem + 0.45vw, 1.375rem);
+    --g-text-h3: clamp(1.25rem, 1.12rem + 0.65vw, 1.625rem);
+    --g-text-h2: clamp(1.5rem, 1.25rem + 1.25vw, 2.25rem);
+    --g-text-h1: clamp(2rem, 1.45rem + 2.4vw, 3.25rem);
+    --g-text-display: clamp(2.25rem, 1.55rem + 3vw, 3.75rem);
+  }
+
+  :where(body) {
+    font-family: var(--g-font-sans);
+    font-size: var(--g-text-base);
+    line-height: 1.6;
+    color: var(--g-text-primary);
+    background-color: var(--g-bg-page);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  :where(h1, h2, h3, h4),
+  .g-display,
+  .g-h1,
+  .g-h2,
+  .g-h3,
+  .g-h4 {
+    margin-block: 0;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.18;
+    text-wrap: balance;
+    color: var(--g-text-primary);
+  }
+
+  .g-display { font-size: var(--g-text-display); line-height: 1.1; letter-spacing: -0.03em; }
+  :where(h1), .g-h1 { font-size: var(--g-text-h1); line-height: 1.12; letter-spacing: -0.025em; }
+  :where(h2), .g-h2 { font-size: var(--g-text-h2); line-height: 1.18; }
+  :where(h3), .g-h3 { font-size: var(--g-text-h3); line-height: 1.25; font-weight: 600; }
+  :where(h4), .g-h4 { font-size: var(--g-text-h4); line-height: 1.3; font-weight: 600; }
+
+  :where(p) {
+    margin-block: 0;
+    line-height: 1.6;
+    text-wrap: pretty;
+    color: var(--g-text-secondary);
+  }
+
+  :where(code, pre, kbd, samp),
+  .g-mono {
+    font-family: var(--g-font-mono);
+    font-variant-ligatures: contextual;
+    line-height: 1.5;
+  }
+
+  .g-prose {
+    max-inline-size: 65ch;
+  }
+
+  .g-prose > * + * {
+    margin-block-start: 0.9em;
+  }
+
+  .g-eyebrow {
+    font-size: var(--g-text-xs);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    line-height: 1.4;
+    color: var(--g-primary-ink);
+  }
+}

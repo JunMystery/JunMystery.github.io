@@ -1,0 +1,241 @@
+/* ============================================================
+   Career — K1 Executive Master-Detail Dossier (390px Safe)
+   ============================================================ */
+@layer components {
+  .career-workspace-shell {
+    background: var(--g-bg-surface, #FFFFFF);
+    border-radius: var(--g-radius-bento, 20px);
+    padding: 0.82rem;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .career-panels { position: relative; min-width: 0; }
+  .career-panel { display: none; min-width: 0; }
+  .career-panel.active { display: block; animation: panelFadeIn 0.22s ease; }
+  .career-panel[hidden], .career-role-view[hidden] { display: none; }
+  @keyframes panelFadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  .career-workbench {
+    display: grid;
+    grid-template-columns: 265px minmax(0, 1fr);
+    gap: 0.7rem;
+    height: 420px;
+    min-height: 0;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  .career-workbench > * { min-width: 0; max-width: 100%; box-sizing: border-box; }
+
+  .credentials-hub {
+    display: grid;
+    grid-template-columns: 335px minmax(0, 1fr);
+    gap: 0.7rem;
+    height: 420px;
+    min-height: 0;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  .credentials-hub > * { min-width: 0; max-width: 100%; box-sizing: border-box; }
+
+  .career-role-rail {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+    background: var(--g-bg-surface, #FFFFFF);
+    border-radius: var(--g-radius-md, 12px);
+    padding: 0.55rem;
+  }
+
+  .career-rail-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    border-block-end: 1px solid var(--g-border, #E2E8F0);
+    padding-block-end: 0.38rem;
+    margin-block-end: 0.38rem;
+    flex-shrink: 0;
+  }
+
+  .career-role-list {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding-inline-end: 4px;
+    min-width: 0;
+    scrollbar-width: thin;
+    scrollbar-color: var(--g-border-strong, #CBD5E1) transparent;
+  }
+
+  .career-role-list::-webkit-scrollbar,
+  .career-role-scroll::-webkit-scrollbar { width: 5px; }
+  .career-role-list::-webkit-scrollbar-thumb,
+  .career-role-scroll::-webkit-scrollbar-thumb { background: var(--g-border-strong, #CBD5E1); border-radius: 99px; }
+
+  .career-role-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.12rem;
+    width: 100%;
+    padding: 0.36rem 0.48rem;
+    background: var(--g-bg-surface, #FFFFFF);
+    border-radius: var(--g-radius-sm, 10px);
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+  .career-role-btn.active { background: var(--g-primary-tint, #EBF2FE); }
+
+  .career-role-btn-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.35rem;
+    width: 100%;
+    min-width: 0;
+  }
+  .career-role-company {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--g-text-primary, #0F172A);
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+  .career-role-btn.active .career-role-company { color: var(--g-primary-ink, #1E52B0); }
+  .career-role-name {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--g-text-secondary, #475569);
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+  .career-role-dates {
+    font-family: var(--g-font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--g-primary-ink, #1E52B0);
+  }
+
+  .career-role-detail-wrap { min-width: 0; max-width: 100%; height: 100%; min-height: 0; }
+
+  .career-role-view {
+    display: none;
+    background: var(--g-bg-surface, #FFFFFF);
+    border-radius: var(--g-radius-md, 12px);
+    padding: 0.78rem 0.88rem;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  .career-role-view.active {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .career-role-scroll {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-inline-end: 4px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--g-border-strong, #CBD5E1) transparent;
+  }
+
+  .exp-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.45rem; flex-shrink: 0; }
+  .exp-header-left { display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; min-width: 0; }
+  .exp-title { font-size: 1rem; font-weight: 700; color: var(--g-text-primary, #0F172A); letter-spacing: -0.01em; margin: 0; }
+  .exp-company { font-size: 0.84rem; color: var(--g-primary-ink, #1E52B0); font-weight: 600; flex-shrink: 0; }
+
+  .exp-badge.current {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.12rem 0.5rem;
+    border-radius: var(--g-radius-pill, 9999px);
+    background: var(--g-primary, #2F71E3);
+    color: #FFFFFF;
+    flex-shrink: 0;
+  }
+
+  .exp-period {
+    font-family: var(--g-font-mono);
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--g-text-secondary, #475569);
+    background: var(--g-bg-page, #F8FAFC);
+    padding: 0.2rem 0.62rem;
+    border-radius: var(--g-radius-pill, 9999px);
+    border: 1px solid var(--g-border, #E2E8F0);
+    white-space: nowrap;
+  }
+
+  .exp-duties { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0.38rem; }
+  .exp-duty-item { font-size: 0.85rem; line-height: 1.58; color: var(--g-text-secondary, #475569); display: flex; align-items: flex-start; gap: 0.45rem; }
+  .exp-duty-bullet { color: var(--g-primary, #2F71E3); margin-top: 0.22rem; flex-shrink: 0; font-size: 0.85rem; }
+  .exp-duty-text { min-width: 0; overflow-wrap: anywhere; }
+  .exp-duty-text strong { color: var(--g-text-primary, #0F172A); font-weight: 600; }
+
+  .exp-tags { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: auto; padding-block-start: 0.45rem; border-block-start: 1px solid var(--g-border, #E2E8F0); flex-shrink: 0; }
+  .exp-tag {
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.16rem 0.58rem;
+    border-radius: var(--g-radius-pill, 9999px);
+    background: var(--g-primary-tint, #EBF2FE);
+    color: var(--g-primary-ink, #1E52B0);
+  }
+
+  .career-status-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-block-start: 0.6rem;
+    padding-block-start: 0.5rem;
+    border-block-start: 1px solid var(--g-border, #E2E8F0);
+    font-size: 0.75rem;
+    color: var(--g-text-secondary, #475569);
+  }
+  .career-status-bar .status-icon { color: var(--g-primary, #2F71E3); }
+  .career-status-bar .status-path { font-weight: 600; color: var(--g-text-primary, #0F172A); }
+  .career-status-bar .status-count { margin-inline-start: auto; font-weight: 600; color: var(--g-primary-ink, #1E52B0); }
+
+  @media (max-width: 960px) {
+    .career-workbench,
+    .credentials-hub { grid-template-columns: minmax(0, 1fr); height: auto; }
+    .career-role-rail { height: auto; overflow: visible; }
+    .career-role-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.45rem; max-height: 225px; overflow-y: auto; overflow-x: hidden; }
+    .career-role-btn:last-child:nth-child(odd) { grid-column: 1 / -1; }
+    .career-role-detail-wrap, .career-role-view.active { height: auto; overflow: visible; }
+    .career-role-scroll { overflow-y: visible; padding-inline-end: 0; }
+  }
+
+  @media (max-width: 640px) {
+    .career-workspace-shell { padding: 0.62rem; border-radius: var(--g-radius-md, 14px); }
+    .career-role-view { padding: 0.7rem; }
+  }
+
+  @media (max-width: 350px) {
+    .career-role-list { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .career-panel, .career-role-btn { animation: none; transition: none; }
+  }
+}

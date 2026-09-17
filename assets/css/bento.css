@@ -1,0 +1,96 @@
+@layer bento {
+  .g-bento {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--g-bento-gap, 0.85rem);
+    align-items: stretch;
+  }
+
+  .g-bento-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+    min-inline-size: 0;
+    padding-block: clamp(0.95rem, 2vw, 1.25rem);
+    padding-inline: clamp(0.95rem, 2vw, 1.25rem);
+    background: var(--g-bg-surface, #FFFFFF);
+    color: var(--g-text-primary, #0F172A);
+    border: 1px solid var(--g-border, #E2E8F0);
+    border-radius: var(--g-radius-bento, 20px);
+    box-shadow: var(--g-shadow-sm, 0 1px 3px rgb(15 23 42 / 0.05));
+    transition:
+      border-color var(--g-transition-fast, 180ms ease),
+      box-shadow var(--g-transition-fast, 180ms ease),
+      transform var(--g-transition-fast, 180ms ease);
+  }
+
+  :where(.g-bento-card:hover) {
+    border-color: var(--g-border-strong, #CBD5E1);
+    box-shadow: var(--g-shadow-md, 0 8px 24px rgb(15 23 42 / 0.08));
+  }
+
+  .g-bento-card--tint {
+    background: var(--g-primary-tint, #EBF2FE);
+    border-color: color-mix(in srgb, var(--g-primary, #2F71E3) 20%, var(--g-border, #E2E8F0));
+  }
+
+  .g-bento-card--gradient {
+    background: var(--g-gradient-surface, linear-gradient(135deg, #1E52B0 0%, #2F71E3 55%, #0369A1 100%));
+    color: #FFFFFF;
+    border-color: transparent;
+  }
+
+  .g-bento-card--gradient :where(.g-text-muted, p) {
+    color: #FFFFFF;
+  }
+
+  .g-bento-card--lg {
+    border-radius: var(--g-radius-bento-lg, 24px);
+  }
+
+  .g-span-3 { grid-column: span 3; }
+  .g-span-4 { grid-column: span 4; }
+  .g-span-5 { grid-column: span 5; }
+  .g-span-6 { grid-column: span 6; }
+  .g-span-7 { grid-column: span 7; }
+  .g-span-8 { grid-column: span 8; }
+  .g-span-9 { grid-column: span 9; }
+  .g-span-10 { grid-column: span 10; }
+  .g-span-11 { grid-column: span 11; }
+  .g-span-12 { grid-column: span 12; }
+  .g-row-2 { grid-row: span 2; }
+
+  @media (max-width: 900px) {
+    .g-bento {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+
+    .g-span-7,
+    .g-span-8,
+    .g-span-9,
+    .g-span-10,
+    .g-span-11,
+    .g-span-12 {
+      grid-column: span 6;
+    }
+
+    .g-md-span-3 {
+      grid-column: span 3;
+    }
+
+    .g-md-span-6 {
+      grid-column: span 6;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .g-bento {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .g-bento > * {
+      grid-column: 1 / -1;
+      grid-row: auto;
+    }
+  }
+}

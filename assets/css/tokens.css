@@ -1,0 +1,143 @@
+@layer tokens {
+  :root {
+    color-scheme: light dark;
+
+    /* Locked Digital Transformation palette (Light / Default) */
+    --g-primary: #2F71E3;
+    --g-primary-dark: #1E52B0;
+    --g-primary-tint: #EBF2FE;
+    --g-accent: #0EA5E9;
+    --g-bg-page: #F8FAFC;
+    --g-bg-surface: #FFFFFF;
+    --g-text-primary: #0F172A;
+    --g-text-secondary: #475569;
+    --g-gradient-brand: linear-gradient(135deg, #2F71E3 0%, #0EA5E9 100%);
+    --g-gradient-surface: linear-gradient(135deg, #1E52B0 0%, #2F71E3 55%, #0369A1 100%);
+
+    /* Supporting semantic tokens */
+    --g-primary-ink: #1E52B0;
+    --g-text-on-primary: #FFFFFF;
+    --g-bg-subtle: #F1F5F9;
+    --g-border: #E2E8F0;
+    --g-border-strong: #CBD5E1;
+
+    /* Typography */
+    --g-font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --g-font-mono: "Cascadia Code", "Cascadia Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+    /* Bento & layout geometry */
+    --g-container-max: 1180px;
+    --g-bento-gap: 0.85rem;
+    --g-radius-sm: 8px;
+    --g-radius-md: 12px;
+    --g-radius-bento: 20px;
+    --g-radius-bento-lg: 24px;
+    --g-radius-pill: 9999px;
+
+    /* Elevation */
+    --g-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+    --g-shadow-md: 0 6px 20px -4px rgba(15, 23, 42, 0.08), 0 2px 6px -2px rgba(15, 23, 42, 0.04);
+    --g-shadow-lg: 0 16px 36px -8px rgba(15, 23, 42, 0.14);
+    --g-focus-ring: 0 0 0 3px rgba(47, 113, 227, 0.35);
+
+    /* Motion */
+    --g-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --g-transition-fast: 150ms var(--g-ease-out);
+    --g-transition-base: 240ms var(--g-ease-out);
+  }
+
+  :root[data-theme="light"] {
+    color-scheme: light;
+  }
+
+  :root[data-theme="dark"],
+  [data-theme="dark"] {
+    color-scheme: dark;
+    --g-primary: #2F71E3;
+    --g-primary-dark: #1E52B0;
+    --g-primary-tint: #172A4A;
+    --g-primary-ink: #93C5FD;
+    --g-accent: #38BDF8;
+    --g-bg-page: #0B1120;
+    --g-bg-surface: #131C2E;
+    --g-bg-subtle: #1E293B;
+    --g-text-primary: #F8FAFC;
+    --g-text-secondary: #94A3B8;
+    --g-border: #243247;
+    --g-border-strong: #3B4D6B;
+    --g-shadow-sm: 0 1px 2px rgba(2, 6, 23, 0.35);
+    --g-shadow-md: 0 8px 24px -4px rgba(2, 6, 23, 0.5);
+    --g-shadow-lg: 0 18px 40px -8px rgba(2, 6, 23, 0.65);
+    --g-focus-ring: 0 0 0 3px rgba(56, 189, 248, 0.4);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --g-primary: #2F71E3;
+      --g-primary-dark: #1E52B0;
+      --g-primary-tint: #172A4A;
+      --g-primary-ink: #93C5FD;
+      --g-accent: #38BDF8;
+      --g-bg-page: #0B1120;
+      --g-bg-surface: #131C2E;
+      --g-bg-subtle: #1E293B;
+      --g-text-primary: #F8FAFC;
+      --g-text-secondary: #94A3B8;
+      --g-border: #243247;
+      --g-border-strong: #3B4D6B;
+      --g-shadow-sm: 0 1px 2px rgba(2, 6, 23, 0.35);
+      --g-shadow-md: 0 8px 24px -4px rgba(2, 6, 23, 0.5);
+      --g-shadow-lg: 0 18px 40px -8px rgba(2, 6, 23, 0.65);
+      --g-focus-ring: 0 0 0 3px rgba(56, 189, 248, 0.4);
+    }
+  }
+
+  @media (prefers-contrast: more) {
+    :root {
+      --g-primary: #1E52B0;
+      --g-primary-dark: #143B82;
+      --g-text-secondary: #1E293B;
+      --g-border: #94A3B8;
+      --g-border-strong: #475569;
+    }
+
+    :root[data-theme="dark"],
+    [data-theme="dark"] {
+      --g-text-secondary: #E2E8F0;
+      --g-border: #64748B;
+      --g-border-strong: #94A3B8;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --g-text-secondary: #E2E8F0;
+        --g-border: #64748B;
+        --g-border-strong: #94A3B8;
+      }
+    }
+  }
+
+  @media (forced-colors: active) {
+    :root {
+      --g-primary: LinkText;
+      --g-primary-dark: Highlight;
+      --g-primary-tint: Canvas;
+      --g-primary-ink: CanvasText;
+      --g-accent: Highlight;
+      --g-bg-page: Canvas;
+      --g-bg-surface: Canvas;
+      --g-bg-subtle: Canvas;
+      --g-text-primary: CanvasText;
+      --g-text-secondary: CanvasText;
+      --g-text-on-primary: HighlightText;
+      --g-border: CanvasText;
+      --g-border-strong: CanvasText;
+      --g-gradient-brand: none;
+      --g-gradient-surface: none;
+      --g-shadow-sm: none;
+      --g-shadow-md: none;
+      --g-shadow-lg: none;
+    }
+  }
+}

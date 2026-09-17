@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>This is Fine — Painterly Edition</title>
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="../styles/pages/game-layout.css">
+    <link rel="stylesheet" href="../styles/pages/this-is-fine.css">
+</head>
+
+<body class="game-body">
+    <div class="breadcrumb">
+        <a href="../index.html">~/portfolio</a>
+        <span class="sep">/</span>
+        <span class="current">this_is_fine.sh</span>
+    </div>
+
+    <div class="fine-widget" id="widgetRoot">
+        <div class="stage-frame" id="stageFrame">
+            <canvas id="bgCanvas" class="ember-canvas ember-bg"></canvas>
+
+            <svg id="artSvg" class="art-svg" viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="This is fine painterly illustration">
+                <defs>
+                    <filter id="painterGrain" x="0%" y="0%" width="100%" height="100%">
+                        <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch" result="noise" />
+                        <feColorMatrix type="saturate" values="0" in="noise" result="mono" />
+                        <feComponentTransfer in="mono" result="softNoise">
+                            <feFuncA type="linear" slope="0.065" />
+                        </feComponentTransfer>
+                    </filter>
+                    <filter id="blurSoft" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="5" /></filter>
+                    <filter id="blurMed" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="11" /></filter>
+                    <filter id="steamSoft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="1.35" /></filter>
+                    <filter id="shadowSoft" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="3.2" /></filter>
+
+                    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#101524" />
+                        <stop offset="44%" stop-color="#141a2c" />
+                        <stop offset="62%" stop-color="#2b1e29" />
+                        <stop offset="76%" stop-color="#532d31" />
+                        <stop offset="100%" stop-color="#211419" />
+                    </linearGradient>
+                    <radialGradient id="fireHalo" cx="50%" cy="56%" r="58%">
+                        <stop offset="0%" stop-color="#ff9f43" stop-opacity="0.48" />
+                        <stop offset="45%" stop-color="#d9541e" stop-opacity="0.24" />
+                        <stop offset="100%" stop-color="#101524" stop-opacity="0" />
+                    </radialGradient>
+                    <linearGradient id="flCrimson" x1="0.4" y1="0" x2="0.6" y2="1">
+                        <stop offset="0%" stop-color="#e86a2c" /><stop offset="52%" stop-color="#b43c1a" /><stop offset="100%" stop-color="#5d1d17" />
+                    </linearGradient>
+                    <linearGradient id="flOrange" x1="0.3" y1="0" x2="0.7" y2="1">
+                        <stop offset="0%" stop-color="#f8b45a" /><stop offset="48%" stop-color="#e56c24" /><stop offset="100%" stop-color="#8b2916" />
+                    </linearGradient>
+                    <linearGradient id="flGoldLit" x1="0.25" y1="0" x2="0.75" y2="1">
+                        <stop offset="0%" stop-color="#fef0c7" /><stop offset="42%" stop-color="#f9b552" /><stop offset="100%" stop-color="#d4551d" />
+                    </linearGradient>
+                    <linearGradient id="flCreamCore" x1="0.5" y1="0" x2="0.5" y2="1">
+                        <stop offset="0%" stop-color="#fff8df" /><stop offset="55%" stop-color="#fbd282" /><stop offset="100%" stop-color="#e8792d" />
+                    </linearGradient>
+                    <linearGradient id="flFgLight" x1="0.35" y1="0" x2="0.65" y2="1">
+                        <stop offset="0%" stop-color="#fff2cb" /><stop offset="35%" stop-color="#f9bb66" /><stop offset="80%" stop-color="#df7230" /><stop offset="100%" stop-color="#b3441b" />
+                    </linearGradient>
+                    <linearGradient id="flFgShade" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#f19c48" /><stop offset="60%" stop-color="#c95622" /><stop offset="100%" stop-color="#7c2814" />
+                    </linearGradient>
+                    <linearGradient id="floorGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#5d3238" stop-opacity="0" /><stop offset="18%" stop-color="#562c32" stop-opacity="0.86" />
+                        <stop offset="48%" stop-color="#3c2128" stop-opacity="0.97" /><stop offset="100%" stop-color="#221218" stop-opacity="1" />
+                    </linearGradient>
+                    <radialGradient id="dogFurMain" cx="56%" cy="30%" r="64%">
+                        <stop offset="0%" stop-color="#f8be4c" /><stop offset="45%" stop-color="#e69727" />
+                        <stop offset="82%" stop-color="#c66916" /><stop offset="100%" stop-color="#98440e" />
+                    </radialGradient>
+                    <linearGradient id="dogSnoutGrad" x1="0.2" y1="0.05" x2="0.7" y2="0.98">
+                        <stop offset="0%" stop-color="#f8be4c" /><stop offset="52%" stop-color="#e28d22" /><stop offset="100%" stop-color="#a84e10" />
+                    </linearGradient>
+                    <linearGradient id="dogLegGrad" x1="0.2" y1="0" x2="0.8" y2="1">
+                        <stop offset="0%" stop-color="#f4b13c" /><stop offset="65%" stop-color="#d47818" /><stop offset="100%" stop-color="#99440d" />
+                    </linearGradient>
+                    <radialGradient id="scleraGrad" cx="44%" cy="40%" r="58%">
+                        <stop offset="0%" stop-color="#f7f4ee" /><stop offset="68%" stop-color="#e6dfd5" /><stop offset="100%" stop-color="#b6a99c" />
+                    </radialGradient>
+                    <radialGradient id="noseGrad" cx="42%" cy="32%" r="65%">
+                        <stop offset="0%" stop-color="#353847" /><stop offset="42%" stop-color="#17171f" /><stop offset="100%" stop-color="#0b0b10" />
+                    </radialGradient>
+                    <linearGradient id="earGrad" x1="0.1" y1="0.1" x2="0.9" y2="0.9">
+                        <stop offset="0%" stop-color="#222531" /><stop offset="55%" stop-color="#12141c" /><stop offset="100%" stop-color="#0b0c12" />
+                    </linearGradient>
+                    <radialGradient id="hatCrownGrad" cx="35%" cy="28%" r="70%">
+                        <stop offset="0%" stop-color="#a58468" /><stop offset="48%" stop-color="#765a46" /><stop offset="100%" stop-color="#3f2e24" />
+                    </radialGradient>
+                    <linearGradient id="hatBrimGrad" x1="0" y1="0" x2="1" y2="0.8">
+                        <stop offset="0%" stop-color="#9e7f66" /><stop offset="50%" stop-color="#69503f" /><stop offset="100%" stop-color="#402f25" />
+                    </linearGradient>
+                    <linearGradient id="chairWood" x1="0" y1="0" x2="1" y2="0.8">
+                        <stop offset="0%" stop-color="#875434" /><stop offset="50%" stop-color="#5d3620" /><stop offset="100%" stop-color="#371d10" />
+                    </linearGradient>
+                    <linearGradient id="chairSeatTop" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#9c623a" /><stop offset="55%" stop-color="#6a3c21" /><stop offset="100%" stop-color="#452312" />
+                    </linearGradient>
+                    <radialGradient id="tableTopGrad" cx="42%" cy="35%" r="65%">
+                        <stop offset="0%" stop-color="#f29f4c" /><stop offset="52%" stop-color="#d4762d" /><stop offset="100%" stop-color="#984819" />
+                    </radialGradient>
+                    <linearGradient id="tableRimGrad" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0%" stop-color="#8f451c" /><stop offset="50%" stop-color="#6b3014" /><stop offset="100%" stop-color="#4a1f0c" />
+                    </linearGradient>
+                    <linearGradient id="mugBodyGrad" x1="0" y1="0" x2="1" y2="0.15">
+                        <stop offset="0%" stop-color="#cfc0ac" /><stop offset="28%" stop-color="#efe6d8" />
+                        <stop offset="68%" stop-color="#d7c7b2" /><stop offset="100%" stop-color="#94806b" />
+                    </linearGradient>
+                    <linearGradient id="steamGrad" x1="0" y1="1" x2="0" y2="0">
+                        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.88" />
+                        <stop offset="60%" stop-color="#fff4e4" stop-opacity="0.52" />
+                        <stop offset="100%" stop-color="#ffe7cc" stop-opacity="0" />
+                    </linearGradient>
+                </defs>
+
+                <!-- 1. Sky & Fire Halo -->
+                <rect width="400" height="500" fill="url(#skyGrad)" />
+                <ellipse cx="200" cy="275" rx="230" ry="155" fill="url(#fireHalo)" class="fire-flicker" />
+
+                <!-- 2. Back Flames & Smoke Mist -->
+                <g id="pxBack" class="px-layer">
+                    <g class="flame-scale">
+                        <g class="flame-back">
+                            <path d="M -12,295 Q 2,205 14,148 Q 34,210 42,295 Z" fill="url(#flCrimson)" />
+                            <path d="M 18,295 Q 32,165 46,112 Q 66,178 78,295 Z" fill="url(#flCrimson)" />
+                            <path d="M 58,295 Q 74,185 88,150 Q 106,195 118,295 Z" fill="url(#flCrimson)" />
+                            <path d="M 98,295 Q 112,188 122,155 Q 138,200 150,295 Z" fill="url(#flCrimson)" />
+                            <path d="M 225,295 Q 242,192 254,158 Q 272,205 284,295 Z" fill="url(#flCrimson)" />
+                            <path d="M 264,295 Q 282,175 296,138 Q 314,188 326,295 Z" fill="url(#flCrimson)" />
+                            <path d="M 304,295 Q 322,188 338,148 Q 354,195 366,295 Z" fill="url(#flCrimson)" />
+                            <path d="M 342,295 Q 364,172 382,132 Q 398,185 412,295 Z" fill="url(#flCrimson)" />
+                        </g>
+                        <g class="flame-mid">
+                            <path d="M -8,298 Q 8,218 22,172 Q 30,235 28,298 Z" fill="url(#flGoldLit)" />
+                            <path d="M 22,172 Q 42,226 52,298 L 28,298 Z" fill="url(#flOrange)" />
+                            <path d="M 24,298 Q 38,195 52,148 Q 58,220 56,298 Z" fill="url(#flGoldLit)" />
+                            <path d="M 52,148 Q 74,212 86,298 L 56,298 Z" fill="url(#flOrange)" />
+                            <path d="M 62,298 Q 82,210 96,174 Q 102,235 100,298 Z" fill="url(#flGoldLit)" />
+                            <path d="M 96,174 Q 118,226 128,298 L 100,298 Z" fill="url(#flOrange)" />
+                            <path d="M 104,298 Q 116,222 128,188 Q 144,232 152,298 Z" fill="url(#flOrange)" />
+                            <path d="M 238,298 Q 254,214 268,176 Q 274,234 272,298 Z" fill="url(#flGoldLit)" />
+                            <path d="M 268,176 Q 288,225 298,298 L 272,298 Z" fill="url(#flOrange)" />
+                            <path d="M 282,298 Q 298,198 314,160 Q 320,224 318,298 Z" fill="url(#flGoldLit)" />
+                            <path d="M 314,160 Q 336,216 346,298 L 318,298 Z" fill="url(#flOrange)" />
+                            <path d="M 326,298 Q 344,205 358,172 Q 364,230 362,298 Z" fill="url(#flGoldLit)" />
+                            <path d="M 358,172 Q 378,225 390,298 L 362,298 Z" fill="url(#flOrange)" />
+                            <path d="M 366,298 Q 382,214 396,184 Q 408,236 414,298 Z" fill="url(#flGoldLit)" />
+                        </g>
+                        <g class="flame-core">
+                            <path d="M 6,296 Q 22,235 34,208 Q 46,248 56,296 Z" fill="url(#flCreamCore)" opacity="0.88" />
+                            <path d="M 74,296 Q 88,242 98,218 Q 110,252 118,296 Z" fill="url(#flCreamCore)" opacity="0.85" />
+                            <path d="M 294,296 Q 310,236 322,212 Q 334,248 344,296 Z" fill="url(#flCreamCore)" opacity="0.88" />
+                            <path d="M 346,296 Q 362,244 374,224 Q 386,256 396,296 Z" fill="url(#flCreamCore)" opacity="0.82" />
+                        </g>
+                    </g>
+                    <g class="smoke-drift" filter="url(#blurMed)">
+                        <ellipse cx="60" cy="288" rx="95" ry="26" fill="#6d3a42" opacity="0.72" />
+                        <ellipse cx="195" cy="292" rx="120" ry="28" fill="#5e3139" opacity="0.65" />
+                        <ellipse cx="345" cy="285" rx="95" ry="26" fill="#733c41" opacity="0.75" />
+                    </g>
+                </g>
+
+                <!-- 3. Floor & Shadows -->
+                <rect x="0" y="274" width="400" height="226" fill="url(#floorGrad)" />
+                <ellipse cx="200" cy="306" rx="195" ry="18" fill="#9a4a3f" opacity="0.22" filter="url(#blurSoft)" />
+                <ellipse cx="185" cy="462" rx="98" ry="24" fill="#12090d" opacity="0.78" filter="url(#blurSoft)" />
+                <ellipse cx="344" cy="442" rx="76" ry="20" fill="#12090d" opacity="0.72" filter="url(#blurSoft)" />
+
+                <!-- 4. Midground Hero Scene -->
+                <g id="pxMid" class="px-layer">
+                    <g id="woodenChair">
+                        <polygon points="122,386 134,386 139,478 128,478" fill="#3a2012" />
+                        <polygon points="178,378 189,378 191,458 181,458" fill="#2e180d" />
+                        <polygon points="131,436 206,450 206,458 131,444" fill="#462615" />
+                        <polygon points="205,450 250,432 250,440 205,458" fill="#361c0f" />
+                        <polygon points="200,398 214,398 216,488 202,488" fill="url(#chairWood)" />
+                        <polygon points="242,388 254,388 255,468 244,468" fill="#4a2815" />
+                        <line x1="204" y1="402" x2="206" y2="484" stroke="#a6693f" stroke-width="1.6" opacity="0.55" />
+                        <path d="M 102,298 C 102,292 108,289 114,291 L 136,298 C 141,300 144,305 145,311 L 151,374 L 114,366 Z" fill="url(#chairWood)" />
+                        <path d="M 104,299 L 114,365" stroke="#b97545" stroke-width="2.2" stroke-linecap="round" opacity="0.72" />
+                        <path d="M 105,294 L 135,302" stroke="#b97545" stroke-width="1.8" stroke-linecap="round" opacity="0.65" />
+                        <polygon points="113,366 226,348 258,378 206,396" fill="url(#chairSeatTop)" />
+                        <polygon points="113,366 206,396 206,408 113,378" fill="#5e361e" />
+                        <polygon points="206,396 258,378 258,389 206,408" fill="#3c2010" />
+                        <line x1="115" y1="367" x2="205" y2="396" stroke="#c07d4b" stroke-width="1.6" opacity="0.7" />
+                        <ellipse cx="188" cy="376" rx="52" ry="15" fill="#2a1308" opacity="0.78" filter="url(#shadowSoft)" />
+                    </g>
+
+                    <g id="sideTable">
+                        <polygon points="295,356 309,358 305,468 292,466" fill="url(#chairWood)" />
+                        <polygon points="362,364 376,364 373,472 360,472" fill="#4f2b16" />
+                        <line x1="297" y1="362" x2="294" y2="462" stroke="#c87b42" stroke-width="1.6" opacity="0.55" />
+                        <path d="M 261,334 C 261,366 426,368 426,334 L 426,349 C 426,383 261,381 261,349 Z" fill="url(#tableRimGrad)" />
+                        <ellipse cx="348" cy="334" rx="87" ry="27" fill="url(#tableTopGrad)" />
+                        <path d="M 276,332 Q 332,324 396,333" fill="none" stroke="#b65b1f" stroke-width="1.3" opacity="0.45" />
+                        <path d="M 284,344 Q 340,338 404,345" fill="none" stroke="#9e4a16" stroke-width="1.2" opacity="0.4" />
+                        <path d="M 265,333 C 265,354 360,362 414,350" fill="none" stroke="#fbd08b" stroke-width="1.4" opacity="0.42" />
+                        <ellipse cx="354" cy="336" rx="44" ry="12" transform="rotate(6 354 336)" fill="#582711" opacity="0.76" filter="url(#shadowSoft)" />
+                    </g>
+
+                    <g id="dogCharacter" class="interactive-target">
+                        <g class="dog-idle">
+                            <path d="M 236,348 C 246,356 250,368 250,382 C 250,393 257,397 268,397 C 279,397 284,389 278,381 C 273,376 265,376 263,367 C 261,356 256,344 244,338 Z" fill="#cb6e15" />
+                            <path d="M 152,174 C 178,162 216,166 236,192 C 246,206 250,224 248,244 C 246,268 242,292 248,314 C 254,338 248,365 224,376 C 194,389 152,386 134,364 C 119,344 121,304 126,266 C 130,232 132,184 152,174 Z" fill="url(#dogFurMain)" />
+                            <path d="M 136,304 C 132,344 152,374 192,378 C 222,380 244,362 246,338 C 234,358 198,366 168,354 C 148,346 140,328 136,304 Z" fill="#9d460d" opacity="0.38" filter="url(#shadowSoft)" />
+                            <path d="M 131,298 C 127,326 132,350 146,364" fill="none" stroke="#ffd27d" stroke-width="3.2" stroke-linecap="round" opacity="0.32" filter="url(#shadowSoft)" />
+                            <path d="M 218,240 C 246,232 288,230 304,244 C 314,253 310,275 290,285 C 268,295 238,296 218,285 C 210,280 208,246 218,240 Z" fill="url(#dogSnoutGrad)" />
+                            <ellipse cx="264" cy="245" rx="22" ry="7" transform="rotate(4 264 245)" fill="#fde08d" opacity="0.34" filter="url(#shadowSoft)" />
+                            <path d="M 224,282 Q 233,290 242,279" fill="none" stroke="#8a3c0a" stroke-width="2.4" stroke-linecap="round" />
+                            <path d="M 269,243 C 274,231 301,230 311,241 C 318,249 313,262 298,265 C 282,268 265,256 269,243 Z" fill="url(#noseGrad)" />
+                            <ellipse cx="288" cy="242" rx="10" ry="3.4" transform="rotate(-10 288 242)" fill="#96a3bc" opacity="0.42" />
+                            <ellipse cx="284" cy="240" rx="4.2" ry="1.6" transform="rotate(-10 284 240)" fill="#ffffff" opacity="0.45" />
+                            <path d="M 184,358 C 204,358 219,366 225,382 C 228,391 226,401 236,405 C 248,409 254,398 247,389 C 242,383 238,376 234,364 C 229,348 206,342 184,344 Z" fill="url(#dogLegGrad)" />
+                            <path d="M 192,361 Q 214,364 221,384" fill="none" stroke="#8a3a09" stroke-width="2.2" stroke-linecap="round" opacity="0.55" />
+                            <path d="M 164,300 C 151,316 154,342 174,352 C 181,355 186,349 180,342 C 169,333 168,318 176,304" fill="#eb9b2b" />
+                            <path d="M 164,300 C 151,316 154,342 174,352" fill="none" stroke="#99440d" stroke-width="2.3" stroke-linecap="round" opacity="0.62" />
+                            <ellipse cx="180" cy="242" rx="26" ry="32" fill="#7c360b" opacity="0.34" filter="url(#shadowSoft)" />
+                            <ellipse cx="238" cy="221" rx="22" ry="28" fill="#7c360b" opacity="0.32" filter="url(#shadowSoft)" />
+                            <g class="eye-blink">
+                                <ellipse cx="180" cy="240" rx="23.5" ry="29" transform="rotate(-4 180 240)" fill="url(#scleraGrad)" stroke="#6e340e" stroke-width="1.3" />
+                                <ellipse cx="184" cy="240" rx="15.5" ry="20" transform="rotate(-4 184 240)" fill="#15161e" />
+                                <ellipse cx="191" cy="239" rx="3.4" ry="4.8" fill="#ffffff" />
+                                <ellipse cx="177" cy="249" rx="2.4" ry="1.8" fill="#fb923c" opacity="0.32" />
+                            </g>
+                            <g class="eye-blink">
+                                <ellipse cx="238" cy="219" rx="19.5" ry="25.5" transform="rotate(-5 238 219)" fill="url(#scleraGrad)" stroke="#6e340e" stroke-width="1.3" />
+                                <ellipse cx="242" cy="219" rx="13" ry="17.5" transform="rotate(-5 242 219)" fill="#15161e" />
+                                <ellipse cx="248" cy="218" rx="2.8" ry="4" fill="#ffffff" />
+                                <ellipse cx="236" cy="227" rx="2" ry="1.5" fill="#fb923c" opacity="0.3" />
+                            </g>
+                            <path class="sweat-drop" d="M 155,196 C 161,206 163,214 155,218 C 147,214 149,206 155,196 Z" fill="#7dd3fc" stroke="#e0f2fe" stroke-width="1" />
+                            <g class="ear-idle">
+                                <path d="M 145,204 C 134,218 112,238 104,264 C 99,281 108,296 124,295 C 143,294 152,276 151,250 C 150,232 150,214 148,202 Z" fill="url(#earGrad)" />
+                                <path d="M 110,256 C 103,272 106,286 116,291" fill="none" stroke="#f59e0b" stroke-width="1.6" stroke-linecap="round" opacity="0.38" />
+                            </g>
+                            <path d="M 129,189 Q 168,205 204,179" fill="none" stroke="#5a260a" stroke-width="8" stroke-linecap="round" opacity="0.42" filter="url(#shadowSoft)" />
+                            <g class="hat-idle">
+                                <ellipse cx="163" cy="176" rx="43" ry="14" fill="#3a2a21" />
+                                <path d="M 121,175 C 122,163 204,163 205,175 C 204,187 122,188 121,175 Z" fill="url(#hatBrimGrad)" />
+                                <path d="M 125,175 Q 163,185 201,174" fill="none" stroke="#b6977d" stroke-width="1.4" opacity="0.65" />
+                                <path d="M 134,172 C 134,145 144,132 162,132 C 180,132 190,145 192,172 Z" fill="url(#hatCrownGrad)" />
+                                <path d="M 149,142 Q 163,150 176,141" fill="none" stroke="#423025" stroke-width="2.8" stroke-linecap="round" opacity="0.65" />
+                                <path d="M 134,163 Q 163,172 192,163 L 192,172 Q 163,181 134,172 Z" fill="#171519" />
+                            </g>
+                        </g>
+                    </g>
+
+                    <g id="coffeeGroup" class="mug-anim interactive-target">
+                        <path d="M 311,297 C 292,297 292,322 312,322" fill="none" stroke="#cbbba6" stroke-width="5.2" stroke-linecap="round" />
+                        <path d="M 310,298 C 296,299 296,319 310,320" fill="none" stroke="#efe6d7" stroke-width="1.6" stroke-linecap="round" opacity="0.7" />
+                        <path d="M 309,288 L 366,288 L 364,327 C 364,335 311,335 311,327 Z" fill="url(#mugBodyGrad)" />
+                        <ellipse cx="337.5" cy="288" rx="28.5" ry="6.2" fill="#f3ebde" />
+                        <ellipse cx="337.5" cy="288" rx="24.5" ry="4.2" fill="#2c1910" />
+                        <ellipse cx="334" cy="287.5" rx="11" ry="1.6" fill="#7c5234" opacity="0.55" />
+                        <g filter="url(#steamSoft)">
+                            <path class="steam-a" d="M 336,284 C 328,270 345,258 332,243 C 325,234 335,224 333,216" fill="none" stroke="url(#steamGrad)" stroke-width="3.2" stroke-linecap="round" />
+                            <path class="steam-b" d="M 340,284 C 349,271 331,259 344,244 C 350,235 339,225 343,217" fill="none" stroke="url(#steamGrad)" stroke-width="2.2" stroke-linecap="round" />
+                        </g>
+                    </g>
+                </g>
+
+                <!-- 5. Foreground Framing Flames -->
+                <g id="pxFront" class="px-layer">
+                    <g class="flame-scale">
+                        <g class="flame-fg-l">
+                            <path d="M -18,506 Q 0,348 16,272 Q 46,356 64,506 Z" fill="url(#flFgShade)" />
+                            <path d="M -6,506 Q 12,356 18,278 Q 36,364 40,506 Z" fill="url(#flFgLight)" />
+                            <path d="M 28,506 Q 50,368 68,306 Q 94,386 112,506 Z" fill="url(#flFgShade)" />
+                            <path d="M 38,506 Q 56,372 68,312 Q 80,394 84,506 Z" fill="url(#flFgLight)" />
+                            <path d="M -12,506 Q 18,402 42,360 Q 74,424 92,506 Z" fill="url(#flFgLight)" />
+                            <path d="M 52,506 Q 82,414 106,378 Q 134,432 152,506 Z" fill="url(#flFgShade)" />
+                            <path d="M 64,506 Q 88,420 106,384 Q 118,442 122,506 Z" fill="url(#flFgLight)" />
+                            <path d="M 106,506 Q 134,436 154,412 Q 178,452 194,506 Z" fill="url(#flFgLight)" />
+                            <path d="M 148,506 Q 170,458 186,440 Q 204,472 214,506 Z" fill="url(#flFgShade)" />
+                            <path d="M 4,506 Q 22,424 38,392 Q 52,446 60,506 Z" fill="#fff4d2" opacity="0.62" />
+                            <path d="M 94,506 Q 112,448 124,426 Q 136,464 142,506 Z" fill="#fff2c6" opacity="0.52" />
+                        </g>
+                        <g class="flame-fg-r">
+                            <path d="M 272,506 Q 296,438 314,412 Q 336,450 350,506 Z" fill="url(#flFgShade)" />
+                            <path d="M 294,506 Q 326,406 348,370 Q 374,422 392,506 Z" fill="url(#flFgShade)" />
+                            <path d="M 306,506 Q 332,412 348,376 Q 360,434 364,506 Z" fill="url(#flFgLight)" />
+                            <path d="M 340,506 Q 374,386 396,348 Q 414,412 422,506 Z" fill="url(#flFgLight)" />
+                            <path d="M 324,506 Q 344,440 358,416 Q 370,460 378,506 Z" fill="#fff4d2" opacity="0.55" />
+                        </g>
+                    </g>
+                </g>
+
+                <!-- 6. Hand-lettered "THIS IS FINE" Title -->
+                <g id="handTitle" fill="none" stroke="#f4f1ea" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.96">
+                    <path d="M 97,41 L 112,40 M 104.5,41 L 105,86" />
+                    <path d="M 121,40 L 122,86 M 136,40 L 136.5,86 M 122,63 L 136,62.5" />
+                    <path d="M 148,40 L 148.5,86" />
+                    <path d="M 171,44 C 166,38 157,41 157,50 C 157,59 172,62 172,74 C 172,84 163,89 156,82" />
+                    <path d="M 192,40 L 192.5,86" />
+                    <path d="M 215,44 C 210,38 201,41 201,50 C 201,59 216,62 216,74 C 216,84 207,89 200,82" />
+                    <path d="M 239,40 L 239.5,86 M 239,40 L 252,40 M 239.5,61 L 249.5,61" />
+                    <path d="M 262,40 L 262.5,86" />
+                    <path d="M 274,86 L 274,40 L 288,86 L 288,40" />
+                    <path d="M 300,40 L 300,86 M 300,40 L 311,40 M 300,62 L 309,62 M 300,86 L 312,86" />
+                </g>
+
+                <!-- 7. Painterly Grain -->
+                <rect width="400" height="500" filter="url(#painterGrain)" opacity="0.65" pointer-events="none" />
+            </svg>
+
+            <canvas id="fgCanvas" class="ember-canvas ember-fg"></canvas>
+
+            <div class="speech-pill" id="speechBubble" role="button" tabindex="0" title="Click for another excuse">
+                <span id="bubbleText">// This is fine.</span>
+            </div>
+        </div>
+
+        <div class="controls-bar">
+            <button class="ctrl-btn btn-stress" id="stressBtn" type="button">STRESS_TEST()</button>
+            <button class="ctrl-btn btn-sip" id="sipBtn" type="button">SIP_COFFEE()</button>
+            <button class="ctrl-btn btn-fix" id="fixBtn" type="button">DEPLOY_HOTFIX()</button>
+        </div>
+    </div>
+
+    <script src="this-is-fine-page.js"></script>
+</body>
+
+</html>

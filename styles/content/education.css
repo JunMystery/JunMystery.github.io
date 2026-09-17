@@ -1,0 +1,134 @@
+/* ============================================================
+   Education — E2 Fixed-Height UIT Credential Anchor (390px Safe)
+   ============================================================ */
+@layer components {
+  .edu-anchor-card {
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+    border-radius: var(--g-radius-md, 12px);
+    padding: 0.78rem 0.88rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+    color: #FFFFFF;
+  }
+
+  .edu-anchor-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    flex-shrink: 0;
+  }
+
+  .edu-badge.uit {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.16rem 0.58rem;
+    border-radius: var(--g-radius-pill, 9999px);
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #FFFFFF;
+    text-transform: uppercase;
+  }
+
+  .edu-period {
+    font-family: var(--g-font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #E0F2FE;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.20);
+    padding: 0.16rem 0.58rem;
+    border-radius: var(--g-radius-pill, 9999px);
+    white-space: nowrap;
+  }
+
+  .edu-anchor-head {
+    min-width: 0;
+    flex-shrink: 0;
+  }
+
+  .edu-institution {
+    margin: 0;
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: #FFFFFF;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    overflow-wrap: anywhere;
+  }
+
+  .edu-degree {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: #BAE6FD;
+    margin-block-start: 0.15rem;
+  }
+
+  .edu-pillars-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    flex: 1;
+    min-height: 0;
+  }
+
+  .edu-pillar-card {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: var(--g-radius-sm, 10px);
+    padding: 0.46rem 0.62rem;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  .edu-pillar-title {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #BAE6FD;
+    margin-block-end: 0.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .edu-pillar-desc {
+    font-size: 0.78rem;
+    line-height: 1.44;
+    color: rgba(255, 255, 255, 0.90);
+    margin: 0;
+  }
+
+  .edu-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    margin-top: auto;
+    padding-block-start: 0.45rem;
+    border-block-start: 1px solid rgba(255, 255, 255, 0.16);
+    flex-shrink: 0;
+  }
+
+  .edu-tag {
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.14rem 0.52rem;
+    border-radius: var(--g-radius-pill, 9999px);
+    background: rgba(255, 255, 255, 0.11);
+    border: 1px solid rgba(255, 255, 255, 0.20);
+    color: #F8FAFC;
+  }
+
+  @media (max-width: 960px) {
+    .edu-anchor-card { height: auto; overflow: visible; padding: 0.75rem; }
+  }
+}
