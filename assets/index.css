@@ -1,0 +1,11 @@
+/**
+ * Global design system entrypoint.
+ * Import order aligns with @layer declarations in css/layers.css.
+ */
+@import url('css/layers.css');
+@import url('css/tokens.css');
+@import url('css/typography.css');
+@import url('css/icons.css');
+@import url('css/primitives.css');
+@import url('css/bento.css');
+@import url('css/hero-patterns.css');

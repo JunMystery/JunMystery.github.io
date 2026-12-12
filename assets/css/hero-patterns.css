@@ -1,0 +1,138 @@
+/**
+ * Reusable Hero Canvas, Frosted Identity Card, On-Dark Controls & Floating Dock
+ * Loaded in assets/index.css within @layer primitives.
+ */
+@layer primitives {
+  .g-hero-canvas {
+    position: relative;
+    overflow: hidden;
+    color: #FFFFFF;
+    background-color: var(--g-primary-dark, #1E52B0);
+    background-image:
+      url('../svg/dx-network-mesh.svg'),
+      var(--g-gradient-surface, linear-gradient(135deg, #1E52B0 0%, #2F71E3 55%, #0369A1 100%));
+    background-size: cover, 100% 100%;
+    background-position: center, center;
+    background-repeat: no-repeat;
+  }
+
+  :root[data-theme="dark"] .g-hero-canvas,
+  [data-theme="dark"] .g-hero-canvas {
+    background-color: #0D234A;
+    background-image:
+      url('../svg/dx-network-mesh.svg'),
+      linear-gradient(135deg, #0D234A 0%, #173F8A 55%, #084C78 100%);
+  }
+
+  .g-glass-card {
+    background: rgba(15, 23, 42, 0.44);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: var(--g-radius-bento, 20px);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 18px 40px -12px rgba(15, 23, 42, 0.35);
+    color: #FFFFFF;
+  }
+
+  :where(.g-btn-on-dark) {
+    background: #FFFFFF;
+    color: #1E52B0;
+    border-color: #FFFFFF;
+    font-weight: 700;
+    box-shadow: 0 8px 20px -4px rgba(15, 23, 42, 0.26);
+  }
+
+  :where(.g-btn-on-dark:hover:not(:disabled)) {
+    background: #EBF2FE;
+    border-color: #EBF2FE;
+    color: #0F172A;
+    transform: translateY(-1px);
+  }
+
+  :where(.g-btn-ghost-dark) {
+    background: rgba(15, 23, 42, 0.34);
+    color: #FFFFFF;
+    border-color: rgba(255, 255, 255, 0.45);
+  }
+
+  :where(.g-btn-ghost-dark:hover:not(:disabled)) {
+    background: rgba(255, 255, 255, 0.16);
+    border-color: #FFFFFF;
+    color: #FFFFFF;
+    transform: translateY(-1px);
+  }
+
+  .g-avatar-halo {
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid rgba(255, 255, 255, 0.88);
+    box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.42), 0 14px 28px -6px rgba(15, 23, 42, 0.45);
+  }
+
+  .g-floating-dock {
+    background: var(--g-bg-surface, #FFFFFF);
+    border: 1px solid var(--g-border-strong, #CBD5E1);
+    border-radius: var(--g-radius-bento, 20px);
+    box-shadow: 0 20px 42px -12px rgba(15, 23, 42, 0.20), 0 6px 14px -4px rgba(15, 23, 42, 0.08);
+  }
+
+  :root[data-theme="dark"] .g-floating-dock,
+  [data-theme="dark"] .g-floating-dock {
+    border-color: var(--g-border, #24324B);
+    box-shadow: 0 22px 46px -10px rgba(2, 6, 23, 0.72);
+  }
+
+  .g-glow-outline {
+    border: 1px solid rgba(47, 113, 227, 0.28);
+    box-shadow: 0 0 0 1px rgba(14, 165, 233, 0.11), 0 0 16px -4px rgba(47, 113, 227, 0.20);
+  }
+
+  .g-glow-outline:hover,
+  .g-glow-outline.is-active {
+    border-color: rgba(47, 113, 227, 0.65);
+    box-shadow: 0 0 0 1px rgba(14, 165, 233, 0.24), 0 0 22px -3px rgba(47, 113, 227, 0.34);
+  }
+
+  :root[data-theme="dark"] .g-glow-outline,
+  [data-theme="dark"] .g-glow-outline {
+    border-color: rgba(56, 189, 248, 0.34);
+    box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.14), 0 0 20px -4px rgba(56, 189, 248, 0.28);
+  }
+
+  :root[data-theme="dark"] .g-glow-outline:hover,
+  [data-theme="dark"] .g-glow-outline:hover,
+  :root[data-theme="dark"] .g-glow-outline.is-active,
+  [data-theme="dark"] .g-glow-outline.is-active {
+    border-color: rgba(96, 165, 250, 0.78);
+    box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.28), 0 0 26px -3px rgba(56, 189, 248, 0.44);
+  }
+
+  .g-glow-outline--dark {
+    border: 1px solid rgba(125, 211, 252, 0.42);
+    box-shadow: 0 0 0 1px rgba(14, 165, 233, 0.18), 0 0 22px -4px rgba(14, 165, 233, 0.38);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :where(.g-btn-on-dark),
+    :where(.g-btn-ghost-dark) {
+      transition: none;
+      transform: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .g-hero-canvas {
+      background-image: none;
+      border-bottom: 1px solid CanvasText;
+    }
+    .g-glass-card,
+    .g-floating-dock,
+    .g-glow-outline,
+    .g-glow-outline--dark {
+      background: Canvas;
+      border: 1px solid CanvasText;
+      box-shadow: none;
+      backdrop-filter: none;
+    }
+  }
+}

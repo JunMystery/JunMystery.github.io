@@ -1,0 +1,248 @@
+/* Shared DMG-01 Classic Collector Game Boy Shell — Casing, Lens & Viewport */
+
+body.game-body {
+    background-color: #0d1117 !important;
+    color: #c9d1d9;
+    font-family: 'Cascadia Code', 'Consolas', 'Courier New', monospace;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 100vh;
+    padding: 0 10px 24px;
+    overflow-x: hidden;
+}
+
+.breadcrumb {
+    width: 100%;
+    max-width: 380px;
+    padding: 8px 4px 6px;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    box-sizing: border-box;
+}
+
+.breadcrumb a { color: var(--accent-primary); text-decoration: none; }
+.breadcrumb a:hover { text-decoration: underline; }
+.breadcrumb .sep { margin: 0 6px; color: var(--text-muted); }
+.breadcrumb .current { color: var(--text-secondary); }
+
+/* DMG-01 Classic Collector Casing */
+.ide-container,
+.game-console,
+.game-window {
+    width: 100%;
+    max-width: 380px;
+    background: linear-gradient(155deg, #dcdad2 0%, #c8c5bc 55%, #b5b1a7 100%);
+    border: 2px solid #969288;
+    border-radius: 18px 18px 54px 18px;
+    box-shadow:
+        inset 0 2px 2px rgba(255, 255, 255, 0.75),
+        inset -3px -5px 10px rgba(0, 0, 0, 0.18),
+        0 24px 48px rgba(0, 0, 0, 0.55);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+    box-sizing: border-box;
+}
+
+/* Top Cartridge Lip */
+.ide-header,
+.game-header {
+    background: linear-gradient(180deg, #d3d0c7 0%, #c5c2b8 100%);
+    padding: 8px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2px solid rgba(0, 0, 0, 0.15);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
+    flex-shrink: 0;
+}
+
+.window-controls,
+.dots { display: flex; gap: 6px; align-items: center; }
+
+.dot,
+.dots span { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.dot-red { background-color: #ff5f56; }
+.dot-yellow { background-color: #ffbd2e; }
+.dot-green { background-color: #27c93f; }
+
+.file-tab {
+    font-size: 11px;
+    font-weight: 700;
+    color: #243072;
+    background: rgba(36, 48, 114, 0.08);
+    padding: 3px 9px;
+    border-radius: 6px;
+    border: 1px solid rgba(36, 48, 114, 0.2);
+    margin-bottom: 0;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+.file-tab span { color: #7f2559; font-weight: 800; }
+
+.game-header .settings-btn { color: #243072; }
+.game-header .settings-btn:hover { color: #7f2559; }
+
+/* Dark Recessed LCD Telemetry Header */
+.ide-dashboard,
+.game-stats {
+    margin: 12px 14px 0;
+    padding: 7px 12px;
+    background-color: #23272e;
+    color: #d7dae0;
+    border: 2px solid #353840;
+    border-bottom: 1px solid #3c424d;
+    border-radius: 10px 10px 0 0;
+    font-size: 11px;
+    display: flex;
+    justify-content: space-between;
+    gap: 4px;
+    flex-shrink: 0;
+}
+
+/* Recessed Slate-Grey Screen Lens */
+.canvas-wrapper,
+.canvas-wrap {
+    position: relative;
+    margin: 0 14px;
+    padding: 26px 16px 14px 32px;
+    background: linear-gradient(180deg, #5d616b 0%, #4a4e57 100%);
+    border: 2px solid #353840;
+    border-top: none;
+    border-radius: 0 0 32px 12px;
+    box-shadow: inset 0 3px 10px rgba(0, 0, 0, 0.58), 0 2px 0 rgba(255, 255, 255, 0.5);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+    flex-shrink: 0;
+    transition: transform 0.08s ease-in-out;
+}
+
+.gb-lens-bar {
+    position: absolute;
+    top: 6px; left: 12px; right: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    pointer-events: none;
+    z-index: 12;
+}
+.gb-stripes { flex: 1; height: 6px; display: flex; flex-direction: column; justify-content: space-between; }
+.gb-stripes::before { content: ''; display: block; height: 2px; background: #7f2559; }
+.gb-stripes::after  { content: ''; display: block; height: 2px; background: #2d3e8f; }
+.gb-lens-title { font-size: 7.5px; letter-spacing: 0.08em; font-weight: 700; color: #d7dae0; white-space: nowrap; }
+
+.gb-battery {
+    position: absolute;
+    left: 7px; top: 48%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    pointer-events: none;
+    z-index: 12;
+}
+.gb-led {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background-color: #ff3b30;
+    box-shadow: 0 0 8px rgba(255, 59, 48, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    animation: led-glow 2.4s infinite alternate ease-in-out;
+}
+.gb-led.blink-off { opacity: 0.25; box-shadow: none; }
+.gb-led-txt {
+    font-size: 6.5px; font-weight: 700; letter-spacing: 0.06em;
+    color: #d7dae0; writing-mode: vertical-rl; transform: rotate(180deg); opacity: 0.8;
+}
+
+@keyframes led-glow {
+    0% { background-color: #d32f2f; box-shadow: 0 0 4px rgba(211, 47, 47, 0.5); }
+    100% { background-color: #ff4444; box-shadow: 0 0 10px rgba(255, 68, 68, 0.95); }
+}
+
+.canvas-wrapper::after,
+.canvas-wrap::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.04) 24%, transparent 48%);
+    pointer-events: none;
+    z-index: 10;
+    border-radius: inherit;
+}
+
+.canvas-wrapper.shake, .canvas-wrap.shake { animation: screen-shake 0.2s ease-in-out; }
+@keyframes screen-shake {
+    0%, 100% { transform: translate(0, 0); }
+    20% { transform: translate(-3px, 2px); }
+    40% { transform: translate(3px, -2px); }
+    60% { transform: translate(-2px, -1px); }
+    80% { transform: translate(2px, 1px); }
+}
+
+.canvas-wrapper canvas,
+.canvas-wrap canvas {
+    background-color: #090c10;
+    border: 2px solid #2b3129;
+    border-radius: 4px;
+    box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.9);
+    display: block;
+    image-rendering: pixelated;
+    width: 100%;
+    max-width: 380px;
+    height: auto;
+    box-sizing: border-box;
+}
+
+.gb-no-scanlines .scanlines { opacity: 0; }
+
+/* Full-screen overlay dialogs inside viewport */
+.overlay-screen,
+.overlay {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    background-color: rgba(9, 12, 16, 0.95);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 16px;
+    border: none !important;
+    border-radius: inherit;
+    z-index: 100 !important;
+    box-sizing: border-box !important;
+}
+.overlay-title { font-size: 16px; font-weight: bold; margin-bottom: 10px; font-family: inherit; }
+.instructions, .hint { margin-top: 12px; font-size: 10px; color: #8b949e; line-height: 1.5; text-align: center; }
+
+@media (prefers-reduced-motion: reduce) {
+    .gb-led, .canvas-wrapper.shake, .canvas-wrap.shake { animation: none; }
+}
+
+@media (max-width: 480px) {
+    body.game-body { padding: 0; margin: 0; height: 100dvh; width: 100vw; overflow: hidden; }
+    .breadcrumb {
+        max-width: 100vw; padding: 5px 12px;
+        background-color: #0d1117; border-bottom: 1px solid #21262d;
+        flex-shrink: 0; font-size: 0.68rem;
+    }
+    .ide-container, .game-console, .game-window {
+        max-width: 100vw; width: 100vw; height: calc(100dvh - 28px);
+        border: none; border-radius: 0; box-shadow: none; flex-shrink: 0;
+    }
+    .ide-dashboard, .game-stats { margin: 6px 10px 0; padding: 5px 10px; }
+    .ide-container .canvas-wrapper,
+    .game-window .canvas-wrap { margin: 0 10px; padding: 24px 12px 10px 28px; flex: 0 1 auto; min-height: 0; }
+    .canvas-wrapper canvas,
+    .canvas-wrap canvas { max-height: 44dvh; width: auto; max-width: 100%; }
+}

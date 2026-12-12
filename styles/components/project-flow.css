@@ -1,0 +1,68 @@
+/* ============================================================
+   Project Flow — #2F71E3 -> #0EA5E9 Architecture Ribbon
+   ============================================================ */
+
+.project-flow {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: stretch;
+    gap: 0.38rem;
+    padding: 0.56rem 0.7rem;
+    background: var(--g-bg-page, #F8FAFC);
+    border: 1px solid var(--g-border, #E2E8F0);
+    border-radius: var(--g-radius-sm, 8px);
+    margin-top: auto;
+}
+
+.flow-node {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0.35rem 0.5rem;
+    background: var(--g-primary-tint, #EBF2FE);
+    border: 1px solid rgba(47, 113, 227, 0.28);
+    border-radius: 6px;
+    color: var(--g-primary-ink, #1E52B0);
+    font-size: 0.74rem;
+    font-weight: 600;
+    line-height: 1.35;
+    min-width: 0;
+    word-break: break-word;
+    transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.flow-node:nth-of-type(2) {
+    background: linear-gradient(135deg, rgba(47, 113, 227, 0.14) 0%, rgba(14, 165, 233, 0.14) 100%);
+    border-color: rgba(14, 165, 233, 0.35);
+}
+
+.flow-node:nth-of-type(3) {
+    background: var(--g-gradient-surface, linear-gradient(135deg, #1E52B0 0%, #2F71E3 55%, #0369A1 100%));
+    border-color: transparent;
+    color: #FFFFFF;
+}
+
+.flow-arrow {
+    color: var(--g-primary, #2F71E3);
+    font-size: 0.9rem;
+    align-self: center;
+    justify-self: center;
+    flex-shrink: 0;
+}
+
+@media (max-width: 640px) {
+    .project-flow {
+        grid-template-columns: 1fr;
+        gap: 0.35rem;
+    }
+    .flow-arrow {
+        transform: rotate(90deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .flow-node {
+        transition: none;
+    }
+}

@@ -1,0 +1,57 @@
+/* Skills — Shared Capability Pills & Matrix Icons */
+@layer components {
+  .matrix-category {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    min-width: 0;
+  }
+
+  .matrix-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    inline-size: 2rem;
+    block-size: 2rem;
+    border-radius: var(--g-radius-sm, 8px);
+    background: var(--g-primary-tint);
+    color: var(--g-primary);
+  }
+
+  .matrix-label {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--g-text-primary);
+    line-height: 1.35;
+  }
+
+  .matrix-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .skill-pill {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 1.85rem;
+    padding: 0.26rem 0.72rem;
+    border-radius: var(--g-radius-pill, 9999px);
+    background: var(--g-primary-tint);
+    color: var(--g-primary-ink);
+    font-size: 0.78rem;
+    font-weight: 600;
+    line-height: 1.3;
+    transition: background-color var(--g-transition-fast), color var(--g-transition-fast);
+  }
+
+  .skill-pill:hover {
+    background: var(--g-primary);
+    color: var(--g-text-on-primary, #ffffff);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .skill-pill { transition: none; }
+  }
+}

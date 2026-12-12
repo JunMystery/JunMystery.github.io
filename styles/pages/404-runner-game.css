@@ -1,0 +1,180 @@
+/* ─── 404 Runner v2.0: Game-specific tokens & overlays ─── */
+:root {
+    --bg-color: #0d1117;
+    --terminal-bg: #161b22;
+    --border-color: #30363d;
+    --text-accent: #58a6ff;
+    --syntax-keyword: #ff7b72;
+    --syntax-var: #ffa657;
+    --syntax-comment: #8b949e;
+    --syntax-number: #d2a8ff;
+    --syntax-success: #7ee787;
+    --font-stack: 'Cascadia Code', 'Consolas', 'Courier New', monospace;
+}
+
+* { box-sizing: border-box; touch-action: manipulation; }
+
+/* ─── Syntax coloring ─── */
+.keyword      { color: var(--syntax-keyword); }
+.variable     { color: var(--syntax-var); }
+.number       { color: var(--syntax-number); }
+.comment      { color: var(--syntax-comment); }
+.success-text { color: var(--syntax-success); }
+.error-text   { color: var(--syntax-keyword); }
+.accent-text  { color: var(--text-accent); }
+
+/* ─── Arcade Telemetry HUD ─── */
+.hud-bar {
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    font-family: var(--font-stack);
+}
+.hud-stats {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 11px;
+    color: #8b949e;
+}
+.hud-stat {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+}
+.hud-val { font-weight: 700; }
+.hud-streak {
+    padding: 0 4px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 700;
+    color: #090c10;
+    background-color: var(--text-accent);
+}
+.hud-actions {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+}
+.hud-btn {
+    background: #161b22;
+    color: #c9d1d9;
+    border: 1px solid #3c424d;
+    border-radius: 4px;
+    padding: 2px 6px;
+    font-family: var(--font-stack);
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    line-height: 1.3;
+}
+.hud-btn:hover { border-color: var(--text-accent); color: #ffffff; }
+.hud-btn.is-muted { opacity: 0.55; text-decoration: line-through; }
+.hud-btn.is-active { background-color: var(--text-accent); color: #090c10; border-color: var(--text-accent); }
+
+.ide-container .ide-footer { padding-right: 28px; }
+
+/* ─── Canvas & Scanlines ─── */
+canvas { aspect-ratio: 19 / 10; max-width: 380px; }
+
+.scanlines {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%);
+    background-size: 100% 4px;
+    pointer-events: none;
+    z-index: 5;
+}
+
+/* ─── Overlays ─── */
+#menuOverlay { background-color: rgba(9, 12, 16, 0.70); }
+#pauseOverlay { background-color: rgba(9, 12, 16, 0.78); }
+
+.menu-legend { margin-top: 6px; font-size: 10.5px; line-height: 1.5; }
+.start-cue {
+    margin-top: 10px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-accent);
+    padding: 3px 8px;
+    border: 1px solid rgba(88, 166, 255, 0.45);
+    border-radius: 4px;
+    background: rgba(88, 166, 255, 0.12);
+}
+
+/* ─── Crash Rank Card ─── */
+.crash-card {
+    width: 100%;
+    max-width: 300px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    font-family: var(--font-stack);
+}
+.crash-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    border-bottom: 1px solid #30363d;
+    padding-bottom: 5px;
+}
+.rank-badge,
+.new-hi-badge {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 4px;
+    border: 1px solid currentColor;
+}
+.new-hi-badge {
+    color: var(--syntax-success);
+    background: rgba(126, 231, 135, 0.14);
+}
+.crash-reason {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--syntax-keyword);
+}
+.crash-metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+}
+.crash-metric {
+    background: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 5px;
+    padding: 4px 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1px;
+}
+.crash-metric span { font-size: 9px; color: #8b949e; }
+.crash-metric b { font-size: 11.5px; color: #e6edf3; }
+.crash-retry {
+    margin: 2px 0 0;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--syntax-var);
+}
+
+/* ─── Blink & Motion ─── */
+.blink { animation: blinker 1.2s linear infinite; }
+@keyframes blinker { 50% { opacity: 0.15; } }
+
+@media (prefers-reduced-motion: reduce) {
+    .blink { animation: none; }
+}
+
+@media (max-width: 480px) {
+    .ide-container .ide-footer { padding-right: 12px; }
+    .hud-stats { gap: 7px; font-size: 10px; }
+    .crash-card { gap: 5px; max-width: 265px; }
+    .crash-reason { font-size: 10px; }
+    .crash-metric b { font-size: 10.5px; }
+}

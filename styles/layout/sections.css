@@ -1,0 +1,60 @@
+@layer layout {
+  /* Scroll offset for fixed navbar */
+  .section[id] {
+    scroll-margin-top: 4rem;
+  }
+
+  .container {
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: 0 clamp(1rem, 3vw, 1.75rem);
+    width: 100%;
+  }
+
+  .section {
+    padding: clamp(0.45rem, 0.8vw, 0.65rem) 0;
+  }
+
+  .section-title {
+    font-family: var(--font-sans);
+    font-size: clamp(1.375rem, 1.15rem + 1vw, 1.875rem);
+    font-weight: 700;
+    margin-bottom: 0.7rem;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    text-wrap: balance;
+  }
+
+  .section-title::before,
+  .section-title::after {
+    content: none;
+    display: none;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+  }
+
+  @media (max-width: 480px) {
+    .section-title {
+      gap: 0.45rem;
+    }
+  }
+
+  /* Scroll progress indicator */
+  .scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    background: var(--accent-gradient);
+    width: 0%;
+    z-index: 200;
+    transition: width 0.1s ease;
+  }
+}

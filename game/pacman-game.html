@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Developer Pacman: Cobalt CRT v3.0</title>
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="../styles/pages/pacman-game.css">
+    <link rel="stylesheet" href="../styles/pages/game-shell.css">
+    <link rel="stylesheet" href="../styles/pages/game-controls.css">
+</head>
+
+<body class="game-body">
+
+    <div class="breadcrumb">
+        <a href="../index.html">~/portfolio</a>
+        <span class="sep">/</span>
+        <span class="current">compiler_pacman.py</span>
+    </div>
+
+    <div class="ide-container">
+        <div class="ide-header">
+            <div class="window-controls">
+                <div class="dot dot-red"></div>
+                <div class="dot dot-yellow"></div>
+                <div class="dot dot-green"></div>
+            </div>
+            <div class="file-tab">
+                <span>PY</span> compiler_pacman.py
+            </div>
+            <div style="width: 40px;"></div>
+        </div>
+
+        <div class="ide-dashboard hud-bar">
+            <div class="hud-stats">
+                <span class="hud-stat">SCR <b class="hud-val number" id="score">0</b></span>
+                <span class="hud-stat">WV <b class="hud-val success-text" id="waveVal">1</b></span>
+                <span class="hud-stat">OVR <span class="hud-overclock" id="overclockBadge">RDY</span></span>
+                <span class="hud-stat">HI <b class="hud-val variable" id="hiScore">0</b></span>
+            </div>
+            <div class="hud-actions">
+                <button type="button" class="hud-btn" id="sfxBtn" aria-label="Mute sound effects">SFX</button>
+                <button type="button" class="hud-btn" id="pauseBtn" aria-label="Pause game">II</button>
+            </div>
+        </div>
+
+        <div class="canvas-wrapper" id="gameFrame" style="cursor: pointer;">
+            <canvas id="gameCanvas" width="392" height="392"></canvas>
+            <div class="scanlines"></div>
+
+            <div class="overlay-screen" id="menuOverlay">
+                <div class="overlay-title success-text">COMPILER_PACMAN // COBALT v3</div>
+                <div class="instructions menu-legend">
+                    <span><strong class="keyword">WASD / ◀▲▼▶</strong> STEER &nbsp;·&nbsp; <strong class="variable">SPACE / A</strong> OVERCLOCK</span><br>
+                    <span><strong class="accent-text">E / B</strong> RADIAL EMP STUN (FREEZES BUGS 1.3s)</span><br>
+                    <span>Eat <strong class="success-text">{ }</strong> for Debug Mode &amp; clear endless waves!</span>
+                </div>
+                <p class="blink start-cue">PRESS START OR TAP TO PLAY</p>
+            </div>
+
+            <div class="overlay-screen" id="pauseOverlay" style="display: none;">
+                <div class="overlay-title accent-text">// EXECUTION PAUSED</div>
+                <p class="instructions">Press <strong>P</strong>, <strong>II</strong>, or Tap to Resume</p>
+            </div>
+
+            <div class="overlay-screen" id="gameOverOverlay" style="display: none;">
+                <div class="crash-card">
+                    <div class="crash-top">
+                        <span class="rank-badge" id="crashRank">RANK C · JUNIOR</span>
+                        <span class="new-hi-badge" id="newHiBadge" hidden>NEW HI!</span>
+                    </div>
+                    <div class="crash-reason" id="crashReason">CAUGHT BY SYNTAX_ERR</div>
+                    <div class="crash-metrics-grid">
+                        <div class="crash-metric"><span>SCORE</span><b id="finalScore">0</b></div>
+                        <div class="crash-metric"><span>WAVE</span><b id="finalWave">1</b></div>
+                        <div class="crash-metric"><span>BUGS</span><b id="finalBugs">0</b></div>
+                    </div>
+                    <p class="blink crash-retry">PRESS START OR R TO RETRY</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="mobile-controls-panel">
+            <div class="console-layout">
+                <div class="dpad-cross">
+                    <div class="dpad-empty"></div>
+                    <button class="dpad-btn btn-up" data-dir="up" aria-label="Move up">▲</button>
+                    <div class="dpad-empty"></div>
+
+                    <button class="dpad-btn btn-left" data-dir="left" aria-label="Move left">◀</button>
+                    <div class="dpad-empty"></div>
+                    <button class="dpad-btn btn-right" data-dir="right" aria-label="Move right">▶</button>
+
+                    <div class="dpad-empty"></div>
+                    <button class="dpad-btn btn-down" data-dir="down" aria-label="Move down">▼</button>
+                    <div class="dpad-empty"></div>
+                </div>
+
+                <div class="action-buttons">
+                    <div class="action-group">
+                        <button class="action-btn action-b" data-action="emp" aria-label="Trigger EMP stun">B</button>
+                        <span class="action-label">EMP</span>
+                    </div>
+                    <div class="action-group">
+                        <button class="action-btn action-a" data-action="overclock" aria-label="Trigger overclock speed">A</button>
+                        <span class="action-label">BOOST</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="ide-footer">
+            <div id="statusText">DEMO · PRESS START</div>
+            <div id="cooldownText">EMP RDY · OVR RDY</div>
+        </div>
+    </div>
+
+    <script src="../src/pacman/config.js"></script>
+    <script src="../src/pacman/audio.js"></script>
+    <script src="../src/pacman/ghost.js"></script>
+    <script src="../src/pacman/world.js"></script>
+    <script src="../src/pacman/engine.js"></script>
+    <script src="../src/pacman/renderer.js"></script>
+    <script src="../src/pacman-game.js"></script>
+    <script src="../src/game-shell.js"></script>
+</body>
+
+</html>
